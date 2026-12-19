@@ -67,8 +67,8 @@
                 amenities, turnkey furnishings, and flexible terms.
               </p>
               <a href="for-rent.html" class="btn btn-primary" id="heroCta"
-                >Explore Rental Listings <i class="fa-solid fa-arrow-right"></i></a
-              >
+                >Explore Rental Listings <i class="fa-solid fa-arrow-right"></i
+              ></a>
             </div>
             <div class="carousel-dots" id="carouselDots"></div>
           </div>
@@ -76,7 +76,13 @@
           <!-- Overlapping Search Bar -->
           <form class="search-bar" id="searchForm">
             <div class="search-field">
-              <label for="locationInput"><i class="fa-solid fa-location-dot" style="color: rgb(255, 104, 48);"></i> TARGET LOCATION</label>
+              <label for="locationInput"
+                ><i
+                  class="fa-solid fa-location-dot"
+                  style="color: rgb(255, 104, 48)"
+                ></i>
+                TARGET LOCATION</label
+              >
               <input
                 type="text"
                 id="locationInput"
@@ -87,7 +93,10 @@
             <div class="search-divider"></div>
 
             <div class="search-field">
-              <label for="typeSelect"><i class="fa-solid fa-building-columns"></i> PROPERTY TYPE</label>
+              <label for="typeSelect"
+                ><i class="fa-solid fa-building-columns"></i> PROPERTY
+                TYPE</label
+              >
               <select id="typeSelect">
                 <option value="all">All Architectural Types</option>
                 <option value="villa">Modern Villa</option>
@@ -99,7 +108,13 @@
             <div class="search-divider"></div>
 
             <div class="search-field">
-              <label for="budgetSelect"><i class="fa-solid fa-money-bill-1" style="color: rgb(255, 104, 48);"></i> BUDGET / PRICE RANGE</label>
+              <label for="budgetSelect"
+                ><i
+                  class="fa-solid fa-money-bill-1"
+                  style="color: rgb(255, 104, 48)"
+                ></i>
+                BUDGET / PRICE RANGE</label
+              >
               <select id="budgetSelect">
                 <option value="all">Any Price Bracket</option>
                 <option value="rent-under-15k">Rent: Under $15000 DZ</option>
@@ -110,6 +125,36 @@
 
             <button type="submit" class="btn btn-primary">Search Homes</button>
           </form>
+        </div>
+      </section>
+      <!--  FEATURED RESIDENCES  -->
+      <section class="listings-section" id="listings">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <span class="eyebrow"
+                ><span class="dot orange-dot"></span> SIGNATURE PORTFOLIO</span
+              >
+              <h2>Featured Horizon Residences</h2>
+              <p class="section-subtitle">
+                Hand-picked premier properties currently available for ownership
+                and lease.
+              </p>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="filter-tab active">All Listings</button>
+              <button class="filter-tab">For Sale</button>
+              <button class="filter-tab">For Rent</button>
+            </div>
+          </div>
+          <div class="property-grid" id="propertyGrid"></div>
+          <div class="empty-message" id="emptyMessage" hidden>
+            <p>No properties matched your search criteria.</p>
+            <button class="btn btn-primary" id="resetFilterBtn">
+              Reset Filters
+            </button>
+          </div>
         </div>
       </section>
     </main>

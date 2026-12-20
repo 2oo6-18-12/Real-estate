@@ -277,7 +277,13 @@ a {
     gap: 16px;
 }
 
-
+#budgetSelect,
+#typeSelect,
+#locationInput {
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #f25e1930;
+}
 
 .search-field {
     flex: 1;

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | HorizonEstate</title>
+    <!-- ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- FONNTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+<body class="auth-page">
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <span class="auth-brand-icon">
+        <img src="Picture/logo.svg" alt="logo HorizonEstate">
+      </span>
+      <span>HorizonEstate</span>
+    </div>
+
+    <div class="auth-header">
+      <h1>Staff &amp; Admin Login</h1>
+      <p>Authorized brokerage personnel only. Sign in to manage listings and analytics.</p>
+    </div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label for="adminEmail">Admin Email</label>
+        <input
+          type="email"
+          id="adminEmail"
+          class="form-control"
+          placeholder="admin@horizonestate.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="adminPassword">Password</label>
+        <div class="password-wrap">
+          <input
+            type="password"
+            id="adminPassword"
+            class="form-control"
+            placeholder="Enter your password"
+            required
+          />
+          <button type="button" class="toggle-password-btn" id="togglePasswordBtn">Show</button>
+        </div>
+      </div>
+
+      <div class="auth-row">
+        <label><input type="checkbox" /> Remember this device</label>
+        <span>JWT Protected</span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Sign In to Dashboard </button>
+      <div id="loginFeedback" class="form-feedback" hidden></div>
+    </form>
+
+    <a href="index.html" class="auth-footer-link"> Return to Public Website</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

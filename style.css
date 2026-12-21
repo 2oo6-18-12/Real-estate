@@ -934,6 +934,67 @@ a {
     width: 100%;
 }
 
+/* CONTACT */
+.page-hero {
+    padding: 40px 0 28px;
+}
+
+.page-hero-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.page-hero-card h1 {
+    font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 28px;
+    padding-bottom: 64px;
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-info-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.contact-info-card h3 {
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.contact-info-card p {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+
+
+
 /* RESPONSIVE */
 @media (max-width: 960px) {
 

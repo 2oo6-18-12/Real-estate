@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Investment calculator · HorizonEstate</title>
+    <link rel="stylesheet" href="./tools.css" />
+  </head>
+  <body>
+    <header>HorizonEstate <span>/ Agency tools</span></header>
+    <main>
+      <h1>Investment calculator</h1>
+      <form>
+        <label
+          >Currency<select name="currency">
+            <option value="DZD">DZD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+            <option value="TWD">TWD</option>
+          </select></label
+        ><label
+          >Purchase price<input
+            name="price"
+            type="number"
+            required
+            step="any"
+            min="0" /></label
+        ><label
+          >One-time acquisition costs<input
+            name="cost"
+            type="number"
+            required
+            step="any"
+            min="0" /></label
+        ><label
+          >Monthly rent<input
+            name="rent"
+            type="number"
+            required
+            step="any"
+            min="0" /></label
+        ><label
+          >Annual operating expenses<input
+            name="expenses"
+            type="number"
+            required
+            step="any"
+            min="0" /></label
+        ><label
+          >Expected vacancy (%)<input
+            name="vacancy"
+            type="number"
+            required
+            step="any"
+            min="0"
+            max="100" /></label
+        ><button>Calculate returns</button>
+      </form>
+      <p>Estimates depend on rent, expenses and occupancy.</p>
+      <dl id="results"></dl>
+      <p id="notice" role="status"></p>
+    </main>
+    <script type="module" src="./calculator.mjs"></script>
+  </body>
+</html>

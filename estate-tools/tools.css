@@ -1,0 +1,95 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f4efea;
+  color: #302b27;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+}
+header,
+main {
+  max-width: 920px;
+  margin: auto;
+  padding: 1.3rem clamp(1rem, 5vw, 4rem);
+}
+header {
+  font-weight: 750;
+  border-bottom: 1px solid #bdb1a5;
+}
+header span {
+  font-weight: 400;
+  color: #675747;
+}
+h1 {
+  font:
+    clamp(2.1rem, 6vw, 4rem)/1.1 Georgia,
+    serif;
+  margin: 1rem 0 1.8rem;
+}
+form,
+fieldset {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  border: 0;
+  padding: 0;
+}
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 0.65rem;
+  border: 1px solid #b9aba0;
+  border-radius: 6px;
+  width: 100%;
+  background: white;
+}
+button {
+  background: #a23c11;
+  color: white;
+  align-self: end;
+  cursor: pointer;
+}
+a {
+  color: #923608;
+}
+article,
+dl {
+  background: white;
+  border-radius: 10px;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+dt {
+  font-size: 0.9rem;
+  color: #615347;
+}
+dd {
+  margin: 0 0 0.8rem;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+#map {
+  height: min(52vh, 480px);
+  margin: 1rem 0;
+  background: #e6dfd8;
+}
+#results {
+  overflow-wrap: anywhere;
+}
+pre {
+  white-space: pre-wrap;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ab522d;
+}

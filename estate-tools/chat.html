@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Property assistant · HorizonEstate</title>
+    <link rel="stylesheet" href="./tools.css" />
+  </head>
+  <body>
+    <header>HorizonEstate <span>/ Agency tools</span></header>
+    <main>
+      <h1>Property assistant</h1>
+      <form>
+        <label
+          >What are you looking for?<input
+            name="message"
+            type="search"
+            required
+            maxlength="600"
+            placeholder="Apartment in Oran" /></label
+        ><label>City<input name="city" type="text" /></label
+        ><label
+          >Maximum price (DZD)<input
+            name="budget"
+            type="number"
+            min="0" /></label
+        ><label
+          >Minimum bedrooms<input
+            name="rooms"
+            type="number"
+            min="0"
+            step="1" /></label
+        ><label
+          >Listing<select name="purpose">
+            <option value="">All listings</option>
+            <option value="sale">For sale</option>
+            <option value="rent">For rent</option>
+          </select></label
+        ><label
+          >Category<select name="type">
+            <option value="">All categories</option>
+            <option value="apartment">apartment</option>
+            <option value="house">house</option>
+            <option value="villa">villa</option>
+            <option value="commercial">commercial</option>
+            <option value="land">land</option>
+          </select></label
+        ><button>Find properties</button>
+      </form>
+      <section id="results" aria-live="polite"></section>
+      <p id="notice" role="status"></p>
+    </main>
+    <script type="module" src="./chat.mjs"></script>
+  </body>
+</html>

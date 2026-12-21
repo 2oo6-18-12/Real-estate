@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Available property map · HorizonEstate</title>
+    <link rel="stylesheet" href="./tools.css" />
+    <link rel="stylesheet" href="./vendor/leaflet.css" />
+    <script src="./vendor/leaflet.js"></script>
+  </head>
+  <body>
+    <header>HorizonEstate <span>/ Agency tools</span></header>
+    <main>
+      <h1>Available property map</h1>
+      <form>
+        <label
+          >Listing<select name="purpose">
+            <option value="">All listings</option>
+            <option value="sale">For sale</option>
+            <option value="rent">For rent</option>
+          </select></label
+        ><label
+          >Category<select name="type">
+            <option value="">All categories</option>
+            <option value="apartment">apartment</option>
+            <option value="house">house</option>
+            <option value="villa">villa</option>
+            <option value="commercial">commercial</option>
+            <option value="land">land</option>
+          </select></label
+        ><button>Apply filters</button>
+      </form>
+      <div id="map" aria-label="Property locations"></div>
+      <section id="results"></section>
+      <p id="notice" role="status"></p>
+    </main>
+    <script type="module" src="./map.mjs"></script>
+  </body>
+</html>

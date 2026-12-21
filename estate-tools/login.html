@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Agency sign in</title
+  ><link rel="stylesheet" href="tools.css" />
+  <header>HorizonEstate / Administration</header>
+  <main>
+    <h1>Agency sign in</h1>
+    <form>
+      <label
+        >Email<input
+          type="email"
+          name="email"
+          autocomplete="username"
+          required /></label
+      ><label
+        >Password<input
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          required /></label
+      ><button>Sign in</button>
+    </form>
+    <p role="status" id="notice"></p>
+    <nav>
+      <a href="security.html">Security Center</a> ·
+      <a href="valuation.html">Valuation</a>
+    </nav>
+  </main>
+  <script type="module" src="login.mjs"></script>
+</html>

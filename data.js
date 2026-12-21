@@ -72,7 +72,7 @@ const PROPERTIES = [
     bedrooms: 4,
     bathrooms: 4,
     area_sqm: 380,
-    location: "Laghouat Center, Laghouat",
+    location: "Dely Ibrahim, Algiers",
     images: [
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80",
     ],

@@ -539,7 +539,7 @@ a {
     border-color: #cbd5e1;
 }
 
-/* حاوية الصورة والشارات */
+
 .property-image-wrap {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -559,7 +559,7 @@ a {
     transform: scale(1.04);
 }
 
-/* شارة النوع (For Sale / For Rent) */
+
 .badge {
     position: absolute;
     top: 12px;
@@ -582,7 +582,7 @@ a {
     color: var(--text-dark);
 }
 
-/* تصنيف العقار */
+
 .category-tag {
     position: absolute;
     bottom: 12px;
@@ -597,7 +597,7 @@ a {
     text-transform: capitalize;
 }
 
-/* محتوى الكارت */
+
 .property-content {
     display: flex;
     flex-direction: column;
@@ -619,7 +619,6 @@ a {
     color: #1e293b;
     line-height: 1.4;
     display: -webkit-box;
-    -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -633,11 +632,7 @@ a {
     color: #64748b;
 }
 
-.location i {
-    color: #0f766e;
-}
 
-/* المواصفات (غرف، حمامات، مساحة) */
 .property-specs {
     display: flex;
     flex-wrap: wrap;
@@ -655,11 +650,9 @@ a {
     gap: 5px;
 }
 
-.property-specs i {
-    color: #64748b;
-}
 
-/* زر التفاصيل */
+
+
 .btn-full {
     width: 100%;
     text-align: center;
@@ -885,13 +878,14 @@ a {
 }
 
 .btn-outline {
-    background-color: var(--white);
-    color: var(--text-dark);
+    background-color: var(--orange);
+    color: var(--white);
     border: 1px solid var(--border-light);
 }
 
 .btn-outline:hover {
-    border-color: var(--orange);
+    border-color: var(--orange-hover);
+    background-color: var(--white);
     color: var(--orange);
 }
 

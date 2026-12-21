@@ -63,7 +63,7 @@ const typeSelect = document.getElementById("typeSelect");
 const budgetSelect = document.getElementById("budgetSelect");
 const sortSelect = document.getElementById("sortSelect");
 
-if (propertyGrid && typeof PROPERTIES !== "undefined") {
+if (propertyGrid) {
   const currentPage = window.location.pathname.split("/").pop().toLowerCase();
   const defaultType =
     currentPage === "for-sale.html"
@@ -128,37 +128,91 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
     });
   }
 
-  function applyFilters() {
-    const query = locationInput ? locationInput.value.trim().toLowerCase() : "";
+ let latestCatalogRequest = 0;
+
+  async function applyFilters() {
+    const requestId = ++latestCatalogRequest;
+    const query = locationInput ? locationInput.value.trim() : "";
+    const queryLower = query.toLowerCase();
     const selectedType = typeSelect ? typeSelect.value : "all";
     const selectedBudget = budgetSelect ? budgetSelect.value : "all";
     const selectedSort = sortSelect ? sortSelect.value : "default";
 
-    const filtered = PROPERTIES.filter(function (item) {
-      const isAvailable = !item.status || item.status === "available";
-      const matchesTab = activeTab === "all" || item.listing_type === activeTab;
+    let budgetType = null;
+    let minPrice = null;
+    let maxPrice = null;
 
-      const matchesLocation =
-        query === "" ||
-        item.location.toLowerCase().includes(query) ||
-        item.title.toLowerCase().includes(query);
+    if (selectedBudget === "rent-under-20000") {
+      budgetType = "rent";
+      maxPrice = 20000;
+    } else if (selectedBudget === "rent-under-30000") {
+      budgetType = "rent";
+      maxPrice = 30000;
+    } else if (selectedBudget === "sale-under-3000000") {
+      budgetType = "sale";
+      minPrice = 3000000;
+    } else if (selectedBudget === "sale-over-9000000") {
+      budgetType = "sale";
+      minPrice = 9000000;
+    }
 
-      const matchesType =
-        selectedType === "all" || item.property_category === selectedType;
+    if (activeTab !== "all" && budgetType && activeTab !== budgetType) {
+      renderProperties([]);
+      return;
+    }
 
-      let matchesBudget = true;
-      if (selectedBudget === "rent-under-20000") {
-        matchesBudget = item.listing_type === "rent" && item.price <= 20000;
-      } else if (selectedBudget === "rent-under-30000") {
-        matchesBudget = item.listing_type === "rent" && item.price <= 30000;
-      } else if (selectedBudget === "sale-under-3000000") {
-        matchesBudget = item.listing_type === "sale" && item.price >= 3000000;
-      } else if (selectedBudget === "sale-over-9000000") {
-        matchesBudget = item.listing_type === "sale" && item.price >= 9000000;
+    const effectiveType = activeTab !== "all" ? activeTab : budgetType;
+    const params = new URLSearchParams();
+    if (effectiveType) params.set("type", effectiveType);
+    if (selectedType !== "all") params.set("category", selectedType);
+    if (minPrice !== null) params.set("minPrice", String(minPrice));
+    if (maxPrice !== null) params.set("maxPrice", String(maxPrice));
+    if (query !== "") params.set("location", query);
+
+    if (resultsCount) {
+      resultsCount.textContent = "Loading...";
+    }
+
+    let filtered = [];
+
+    try {
+      const qs = params.toString();
+      const url =
+        "http://localhost:5000/api/properties" + (qs ? "?" + qs : "");
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Failed to load properties");
+      const result = await response.json();
+      if (!result.success || !Array.isArray(result.data)) {
+        throw new Error("Unexpected response format");
       }
+      filtered = result.data.slice();
+    } catch (error) {
+      const fallback = typeof PROPERTIES !== "undefined" ? PROPERTIES : [];
+      filtered = fallback.filter(function (item) {
+        const isAvailable = !item.status || item.status === "available";
+        const matchesTab =
+          !effectiveType || item.listing_type === effectiveType;
+        const matchesLocation =
+          queryLower === "" ||
+          item.location.toLowerCase().includes(queryLower) ||
+          item.title.toLowerCase().includes(queryLower);
+        const matchesType =
+          selectedType === "all" || item.property_category === selectedType;
+        const matchesMin = minPrice === null || Number(item.price) >= minPrice;
+        const matchesMax = maxPrice === null || Number(item.price) <= maxPrice;
 
-      return isAvailable && matchesTab && matchesLocation && matchesType && matchesBudget;
-    });
+        return (
+          isAvailable &&
+          matchesTab &&
+          matchesLocation &&
+          matchesType &&
+          matchesMin &&
+          matchesMax
+        );
+      });
+    }
+
+    if (requestId !== latestCatalogRequest) return;
 
     if (selectedSort === "price-asc") {
       filtered.sort(function (a, b) {

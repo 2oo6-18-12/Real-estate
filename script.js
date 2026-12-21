@@ -55,22 +55,39 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
 const propertyGrid = document.getElementById("propertyGrid");
 const emptyMessage = document.getElementById("emptyMessage");
 const resetFilterBtn = document.getElementById("resetFilterBtn");
+const resultsCount = document.getElementById("resultsCount");
 const filterTabs = document.querySelectorAll(".filter-tab");
 const searchForm = document.getElementById("searchForm");
 const locationInput = document.getElementById("locationInput");
 const typeSelect = document.getElementById("typeSelect");
 const budgetSelect = document.getElementById("budgetSelect");
+const sortSelect = document.getElementById("sortSelect");
 
 if (propertyGrid && typeof PROPERTIES !== "undefined") {
-  let activeTab = "all";
+  const currentPage = window.location.pathname.split("/").pop().toLowerCase();
+  const defaultType =
+    currentPage === "for-sale.html"
+      ? "sale"
+      : currentPage === "for-rent.html"
+      ? "rent"
+      : "all";
+  let activeTab = defaultType;
 
   function formatPrice(property) {
-    const formatted = property.price.toLocaleString() + " DZ";
-    return property.listing_type === "rent" ? formatted + " / mo" : formatted;
+    const formatted = Number(property.price).toLocaleString() + " DZD";
+    if (property.listing_type !== "rent") return formatted;
+    if (property.rent_period === "daily") return formatted + " / day";
+    if (property.rent_period === "yearly") return formatted + " / yr";
+    return formatted + " / mo";
   }
 
   function renderProperties(list) {
     propertyGrid.innerHTML = "";
+
+    if (resultsCount) {
+      resultsCount.textContent =
+        list.length + (list.length === 1 ? " Property" : " Properties");
+    }
 
     if (list.length === 0) {
       if (emptyMessage) emptyMessage.hidden = false;
@@ -115,8 +132,10 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
     const query = locationInput ? locationInput.value.trim().toLowerCase() : "";
     const selectedType = typeSelect ? typeSelect.value : "all";
     const selectedBudget = budgetSelect ? budgetSelect.value : "all";
+    const selectedSort = sortSelect ? sortSelect.value : "default";
 
     const filtered = PROPERTIES.filter(function (item) {
+      const isAvailable = !item.status || item.status === "available";
       const matchesTab = activeTab === "all" || item.listing_type === activeTab;
 
       const matchesLocation =
@@ -138,8 +157,18 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
         matchesBudget = item.listing_type === "sale" && item.price >= 9000000;
       }
 
-      return matchesTab && matchesLocation && matchesType && matchesBudget;
+      return isAvailable && matchesTab && matchesLocation && matchesType && matchesBudget;
     });
+
+    if (selectedSort === "price-asc") {
+      filtered.sort(function (a, b) {
+        return Number(a.price) - Number(b.price);
+      });
+    } else if (selectedSort === "price-desc") {
+      filtered.sort(function (a, b) {
+        return Number(b.price) - Number(a.price);
+      });
+    }
 
     renderProperties(filtered);
   }
@@ -164,6 +193,12 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
     });
   });
 
+  if (sortSelect) {
+    sortSelect.addEventListener("change", function () {
+      applyFilters();
+    });
+  }
+
   if (searchForm) {
     searchForm.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -180,7 +215,8 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
       if (locationInput) locationInput.value = "";
       if (typeSelect) typeSelect.value = "all";
       if (budgetSelect) budgetSelect.value = "all";
-      activeTab = "all";
+      if (sortSelect) sortSelect.value = "default";
+      activeTab = defaultType;
 
       filterTabs.forEach(function (t, index) {
         t.classList.toggle("active", index === 0);
@@ -190,7 +226,7 @@ if (propertyGrid && typeof PROPERTIES !== "undefined") {
     });
   }
 
-  renderProperties(PROPERTIES);
+  applyFilters();
 }
 
 const togglePasswordBtn = document.getElementById("togglePasswordBtn");

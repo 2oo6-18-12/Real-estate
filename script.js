@@ -115,9 +115,9 @@ if (propertyGrid) {
             <i class="fa-solid fa-location-dot"></i> ${item.location}
           </p>
           <div class="property-specs">
-            <span><i class="fa-solid fa-bed"></i> ${item.bedrooms} Beds</span>
-            <span><i class="fa-solid fa-bath"></i> ${item.bathrooms} Baths</span>
-            <span><i class="fa-solid fa-ruler-combined"></i> ${item.area_sqm} m²</span>
+            <span><i class="fa-solid fa-bed" style="color: orangered;"></i> ${item.bedrooms} Beds</span>
+            <span><i class="fa-solid fa-bath" style="color: orangered;"></i> ${item.bathrooms} Baths</span>
+            <span><i class="fa-solid fa-ruler-combined" style="color: orangered;"></i> ${item.area_sqm} m²</span>
           </div>
           <a href="property-details.html?id=${item.id}" class="btn btn-outline btn-full">
             View Details
@@ -325,9 +325,9 @@ function createSimilarCard(item) {
         <i class="fa-solid fa-location-dot"></i> ${item.location}
       </p>
       <div class="property-specs">
-        <span><i class="fa-solid fa-bed"></i> ${item.bedrooms} Beds</span>
-        <span><i class="fa-solid fa-bath"></i> ${item.bathrooms} Baths</span>
-        <span><i class="fa-solid fa-ruler-combined"></i> ${item.area_sqm} m²</span>
+        <span><i class="fa-solid fa-bed" style="color: orangered;"></i> ${item.bedrooms} Beds</span>
+        <span><i class="fa-solid fa-bath" style="color: orangered;"></i> ${item.bathrooms} Baths</span>
+        <span><i class="fa-solid fa-ruler-combined" style="color: orangered;"></i> ${item.area_sqm} m²</span>
       </div>
       <a href="property-details.html?id=${item.id}" class="btn btn-outline btn-full">
         View Details

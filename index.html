@@ -28,7 +28,7 @@
       <div class="container nav-container">
         <a href="index.html" class="brand">
           <span class="brand-icon">
-            <img src="Picture/logo.svg" alt="" />
+            <img src="Picture/logo.jpeg" alt="logo HorizonEstate" class="logo"/>
           </span>
           <span class="brand-name">HorizonEstate</span>
         </a>
@@ -94,14 +94,16 @@
 
             <div class="search-field">
               <label for="typeSelect"
-                ><i class="fa-solid fa-building-columns"></i> PROPERTY
+                ><i class="fa-solid fa-building-columns " style="color: rgb(255, 104, 48)"></i> PROPERTY
                 TYPE</label
               >
               <select id="typeSelect">
                 <option value="all">All Architectural Types</option>
                 <option value="villa">Modern Villa</option>
-                <option value="penthouse">Penthouse</option>
-                <option value="manor">Estate / Manor</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="land">Land</option>
+                <option value="commercial">Commercial</option>
               </select>
             </div>
 
@@ -117,9 +119,11 @@
               >
               <select id="budgetSelect">
                 <option value="all">Any Price Bracket</option>
-                <option value="rent-under-15k">Rent: Under $15000 DZ</option>
-                <option value="sale-under-25m">Sale: Under $20000 DZ</option>
-                <option value="sale-over-25m">Sale: $25000 DZ</option>
+                <option value="rent-under-20000">Rent: Under 20000 DZ</option>
+                <option value="rent-under-30000">Rent: Under 30000 DZ</option>
+                <option value="sale-under-3000000">Sale: over 3000000 DZ</option>
+                <option value="sale-over-9000000">Sale: over  9000000 DZ</option>
+                
               </select>
             </div>
 
@@ -288,5 +292,7 @@
         </div>
       </div>
     </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
   </body>
 </html>

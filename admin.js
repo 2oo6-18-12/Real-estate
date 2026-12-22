@@ -63,7 +63,7 @@ async function loadData() {
     state.inquiries = Array.isArray(inqRes.data) ? inqRes.data : [];
     const s = statsRes.data || statsRes;
     state.daily = s.daily || s.analytics || [];
-    state.admins = Array.isArray(s.admins) ? s.admins : FALLBACK_ADMINS;
+    state.admins = Array.isArray(s.admins) ? s.admins : [];
     renderAll(s.summary || s);
   } catch {
     state.offline = true;
@@ -205,7 +205,7 @@ function renderAnalyticsAndProfits(closed) {
 function renderAdmins() {
   $("adminsBody").innerHTML = state.admins
     .map((a) => `<tr><td>#${esc(a.id)}</td><td><strong>${esc(a.full_name)}</strong></td><td>${esc(a.email)}</td><td>${esc(String(a.created_at || "").slice(0, 10))}</td><td><span class="badge b-available">Admin</span></td></tr>`)
-    .join("");
+    .join("") || `<tr><td colspan="5" class="sub">No admin accounts found.</td></tr>`;
   if (state.admins[0]?.full_name) $("adminNameChip").textContent = state.admins[0].full_name;
 }
 
@@ -242,6 +242,7 @@ function setListingType(val) {
   document.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.lt === val));
   const isRent = val === "rent";
   $("rentPeriodWrap").hidden = !isRent;
+  $("rentPeriodWrap").style.display = isRent ? "" : "none";
   $("pRentPeriod").required = isRent;
   if (!isRent) $("pRentPeriod").value = "";
   else if (!$("pRentPeriod").value) $("pRentPeriod").value = "monthly";
@@ -280,7 +281,8 @@ function openModal(prop = null) {
 function addFiles(fileList) {
   const incoming = Array.from(fileList || []).filter((f) => f.type.startsWith("image/"));
   state.files = state.files.concat(incoming);
-  $("imgPreview").innerHTML = state.files.map((f) => `<img src="${URL.createObjectURL(f)}" alt="" />`).join("");
+  $("pImages").value = "";
+  $("imgPreview").innerHTML = state.files.map((f, i) => `<img src="${URL.createObjectURL(f)}" alt="" data-rm-file="${i}" title="Click to remove" style="cursor:pointer" />`).join("");
 }
 
 $("houseForm").addEventListener("submit", async (e) => {
@@ -324,6 +326,7 @@ $("houseForm").addEventListener("submit", async (e) => {
     return;
   }
 
+  $("saveBtn").disabled = true;
   try {
     const isEdit = Boolean(state.editingId);
     const url = isEdit ? `/properties/${encodeURIComponent(state.editingId)}` : "/properties";
@@ -345,6 +348,8 @@ $("houseForm").addEventListener("submit", async (e) => {
   } catch (err) {
     $("modalErr").hidden = false;
     $("modalErr").textContent = err.message;
+  } finally {
+    $("saveBtn").disabled = false;
   }
 });
 
@@ -354,6 +359,7 @@ document.querySelectorAll(".nav-btn[data-view]").forEach((btn) => {
     document.querySelectorAll(".nav-btn[data-view]").forEach((b) => b.classList.toggle("active", b === btn));
     document.querySelectorAll(".view").forEach((s) => s.classList.toggle("active", s.id === "view-" + v));
     $("sidebar").classList.remove("open");
+    if (v === "analytics" || v === "profits") requestAnimationFrame(renderCharts);
   });
 });
 
@@ -371,11 +377,19 @@ $("menuBtn").addEventListener("click", () => $("sidebar").classList.toggle("open
 $("logoutBtn").addEventListener("click", () => { localStorage.removeItem("adminToken"); window.location.href = "admin-login.html"; });
 $("closeModalBtn").addEventListener("click", () => ($("houseModal").hidden = true));
 $("cancelModalBtn").addEventListener("click", () => ($("houseModal").hidden = true));
+$("houseModal").addEventListener("click", (e) => { if (e.target === $("houseModal")) $("houseModal").hidden = true; });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("houseModal").hidden = true; });
 $("dropZone").addEventListener("click", () => $("pImages").click());
 $("dropZone").addEventListener("dragover", (e) => { e.preventDefault(); $("dropZone").classList.add("over"); });
 $("dropZone").addEventListener("dragleave", () => $("dropZone").classList.remove("over"));
 $("dropZone").addEventListener("drop", (e) => { e.preventDefault(); $("dropZone").classList.remove("over"); addFiles(e.dataTransfer.files); });
 $("pImages").addEventListener("change", () => addFiles($("pImages").files));
+$("imgPreview").addEventListener("click", (e) => {
+  const img = e.target.closest("[data-rm-file]");
+  if (!img) return;
+  state.files.splice(Number(img.dataset.rmFile), 1);
+  addFiles([]);
+});
 
 ["houseSearch", "houseStatusFilter", "housePriceFilter"].forEach((id) => {
   $(id).addEventListener("input", renderHouses);
@@ -408,8 +422,12 @@ $("housesBody").addEventListener("click", async (e) => {
       state.inquiries = state.inquiries.filter((x) => Number(x.property_id) !== Number(id));
       renderAll();
     } else {
-      await apiFetch(`/properties/${encodeURIComponent(id)}`, { method: "DELETE" });
-      await loadData();
+      try {
+        await apiFetch(`/properties/${encodeURIComponent(id)}`, { method: "DELETE" });
+        await loadData();
+      } catch (err) {
+        alert(err.message || "Failed to delete property.");
+      }
     }
   }
 });
@@ -424,11 +442,16 @@ $("inqBody").addEventListener("change", async (e) => {
     renderAll();
   } else {
     try {
-      await apiFetch(`/inquiries/${encodeURIComponent(id)}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
-    } catch {
-      await apiFetch(`/inquiries/${encodeURIComponent(id)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      try {
+        await apiFetch(`/inquiries/${encodeURIComponent(id)}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      } catch {
+        await apiFetch(`/inquiries/${encodeURIComponent(id)}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      }
+      await loadData();
+    } catch (err) {
+      alert(err.message || "Failed to update inquiry status.");
+      await loadData();
     }
-    await loadData();
   }
 });
 

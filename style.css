@@ -38,19 +38,6 @@ body {
     flex-direction: column;
 }
 
-body {
-    animation: fadeIn 0.7s ease-in-out;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
 
 .logo {
     border-radius: 20px;
@@ -213,6 +200,8 @@ a {
 .hero-section {
     padding-top: 24px;
     padding-bottom: 36px;
+    animation: nothing 1s ease forwards;
+    animation-delay: 3s;
 }
 
 .hero-banner {
@@ -292,7 +281,7 @@ a {
     background: var(--white);
     border-radius: 20px;
     padding: 16px 20px;
-    margin: -46px auto 0;
+    margin: -46px auto 30px;
     width: 94%;
     box-shadow: var(--shadow-lg);
     display: flex;
@@ -1223,5 +1212,66 @@ a {
 
     .details-main-img {
         height: 260px;
+    }
+}
+
+/* ANIMITION */
+.hero-banner,
+.page-hero {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.search-bar,
+.contact-info-list {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.listings-section .section-header-row {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.property-grid {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+}
+
+.benchmark-header {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.1s forwards;
+}
+
+.stats-grid,
+.details-card {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+}
+
+.credentials-banner {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.5s forwards;
+}
+
+.footer-grid {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.footer-bottom {
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

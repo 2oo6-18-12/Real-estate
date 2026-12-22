@@ -7,6 +7,14 @@ if (mobileMenuBtn && navLinks) {
   });
 }
 
+function escapeHtml(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
 const heroBanner = document.getElementById("heroBanner");
 const heroPillText = document.getElementById("heroPillText");
 const heroTitle = document.getElementById("heroTitle");
@@ -99,20 +107,22 @@ if (propertyGrid) {
     list.forEach(function (item) {
       const badgeLabel = item.listing_type === "sale" ? "For Sale" : "For Rent";
       const badgeClass = item.listing_type === "sale" ? "badge-sale" : "badge-rent";
+      const coverImage =
+        Array.isArray(item.images) && item.images.length > 0 ? item.images[0] : "";
 
       const card = document.createElement("article");
       card.className = "property-card";
       card.innerHTML = `
         <div class="property-image-wrap">
-          <img src="${item.images[0]}" alt="${item.title}" class="property-image" />
+          <img src="${escapeHtml(coverImage)}" alt="${escapeHtml(item.title)}" class="property-image" />
           <span class="badge ${badgeClass}">${badgeLabel}</span>
-          <span class="category-tag">${item.property_category}</span>
+          <span class="category-tag">${escapeHtml(item.property_category)}</span>
         </div>
         <div class="property-content">
           <div class="property-price">${formatPrice(item)}</div>
-          <h3 class="property-title">${item.title}</h3>
+          <h3 class="property-title">${escapeHtml(item.title)}</h3>
           <p class="location">
-            <i class="fa-solid fa-location-dot"></i> ${item.location}
+            <i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}
           </p>
           <div class="property-specs">
             <span><i class="fa-solid fa-bed" style="color: orangered;"></i> ${item.bedrooms} Beds</span>
@@ -148,7 +158,10 @@ if (propertyGrid) {
     } else if (selectedBudget === "rent-under-30000") {
       budgetType = "rent";
       maxPrice = 30000;
-    } else if (selectedBudget === "sale-under-3000000") {
+    } else if (
+      selectedBudget === "sale-under-3000000" ||
+      selectedBudget === "sale-over-3000000"
+    ) {
       budgetType = "sale";
       minPrice = 3000000;
     } else if (selectedBudget === "sale-over-9000000") {
@@ -213,6 +226,12 @@ if (propertyGrid) {
     }
 
     if (requestId !== latestCatalogRequest) return;
+
+    if (budgetType === "rent") {
+      filtered = filtered.filter(function (item) {
+        return !item.rent_period || item.rent_period === "monthly";
+      });
+    }
 
     if (selectedSort === "price-asc") {
       filtered.sort(function (a, b) {
@@ -314,15 +333,15 @@ function createSimilarCard(item) {
   card.className = "property-card";
   card.innerHTML = `
     <div class="property-image-wrap">
-      <img src="${coverImage}" alt="${item.title}" class="property-image" />
+      <img src="${escapeHtml(coverImage)}" alt="${escapeHtml(item.title)}" class="property-image" />
       <span class="badge ${badgeClass}">${badgeLabel}</span>
-      <span class="category-tag">${item.property_category}</span>
+      <span class="category-tag">${escapeHtml(item.property_category)}</span>
     </div>
     <div class="property-content">
       <div class="property-price">${formatDetailPrice(item)}</div>
-      <h3 class="property-title">${item.title}</h3>
+      <h3 class="property-title">${escapeHtml(item.title)}</h3>
       <p class="location">
-        <i class="fa-solid fa-location-dot"></i> ${item.location}
+        <i class="fa-solid fa-location-dot"></i> ${escapeHtml(item.location)}
       </p>
       <div class="property-specs">
         <span><i class="fa-solid fa-bed" style="color: orangered;"></i> ${item.bedrooms} Beds</span>
@@ -418,7 +437,7 @@ if (propertyDetailsRoot) {
     if (detailTag) detailTag.textContent = property.property_category;
     if (detailTitle) detailTitle.textContent = property.title;
     if (detailLocation) {
-      detailLocation.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${property.location}`;
+      detailLocation.innerHTML = `<i class="fa-solid fa-location-dot"></i> ${escapeHtml(property.location)}`;
     }
     if (detailPrice) detailPrice.textContent = formatDetailPrice(property);
     if (detailBeds) detailBeds.textContent = property.bedrooms;
@@ -500,13 +519,15 @@ if (propertyDetailsRoot) {
           message: visitorNotes || "Private viewing request for " + property.title,
         };
 
+        const submitBtn = viewingForm.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
         try {
           const response = await fetch(API_BASE + "/inquiries", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),
           });
-          const result = await response.json();
+          const result = await response.json().catch(() => ({}));
           if (!response.ok || !result.success) {
             throw new Error(result.message || "Could not submit viewing request.");
           }
@@ -520,6 +541,8 @@ if (propertyDetailsRoot) {
           viewingFeedback.className = "form-feedback error";
           viewingFeedback.textContent =
             error.message || "Could not reach the server. Please try again later.";
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
         }
       });
     }
@@ -548,13 +571,15 @@ if (contactForm && contactFeedback) {
       message: topicLabel ? "[" + topicLabel + "] " + rawMessage : rawMessage,
     };
 
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
     try {
       const response = await fetch(API_BASE + "/inquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Could not send inquiry.");
       }
@@ -568,6 +593,8 @@ if (contactForm && contactFeedback) {
       contactFeedback.className = "form-feedback error";
       contactFeedback.textContent =
         error.message || "Could not reach the server. Please try again later.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 }
@@ -582,22 +609,25 @@ if (adminLoginForm && loginFeedback) {
     const passwordEl = document.getElementById("adminPassword");
     const password = passwordEl ? passwordEl.value : "";
 
+    const submitBtn = adminLoginForm.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
     try {
       const response = await fetch(API_BASE + "/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email, password: password }),
       });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Invalid email or password.");
       }
 
       const token =
         result.token || (result.data && result.data.token) || "";
-      if (token) {
-        localStorage.setItem("adminToken", token);
+      if (!token) {
+        throw new Error("Login response did not include an authentication token.");
       }
+      localStorage.setItem("adminToken", token);
 
       loginFeedback.hidden = false;
       loginFeedback.className = "form-feedback success";
@@ -608,6 +638,8 @@ if (adminLoginForm && loginFeedback) {
       loginFeedback.className = "form-feedback error";
       loginFeedback.textContent =
         error.message || "Could not reach the authentication server.";
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
   });
 }

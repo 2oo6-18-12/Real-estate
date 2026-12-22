@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Console — HorizonEstate</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-icon"><i class="fa-solid fa-house-chimney"></i></span>
+          <div><strong>HorizonEstate</strong><small>ADMIN CONSOLE</small></div>
+        </div>
+
+        <nav class="nav">
+          <button type="button" class="nav-btn" data-view="overview">
+            <i class="fa-solid fa-table-cells-large"></i> Overview
+          </button>
+          <button type="button" class="nav-btn active" data-view="houses">
+            <i class="fa-solid fa-building"></i> Manage Houses
+          </button>
+          <button type="button" class="nav-btn" data-view="analytics">
+            <i class="fa-solid fa-chart-line"></i> Visitors &amp; Analytics
+          </button>
+          <button type="button" class="nav-btn" data-view="profits">
+            <i class="fa-solid fa-sack-dollar"></i> Profits &amp; Sales
+          </button>
+          <button type="button" class="nav-btn" data-view="admins">
+            <i class="fa-solid fa-user-shield"></i> Admin Accounts
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a href="index.html" class="nav-btn">
+            <i class="fa-solid fa-globe"></i> Public Site
+          </a>
+          <div class="admin-chip">
+            <span class="avatar"><i class="fa-solid fa-user"></i></span>
+            <div><strong id="adminNameChip">Admin Office</strong><small>Superuser</small></div>
+          </div>
+          <button type="button" class="nav-btn danger" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="offline-bar" id="offlineBanner" hidden>
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          Offline Preview Mode — showing your local <code>data.js</code> listings. Start Express on <code>localhost:5000</code> for live PostgreSQL sync.
+        </div>
+
+        <main class="content">
+          <div class="mobile-bar">
+            <button type="button" class="icon-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+            <strong>HorizonEstate Admin</strong>
+          </div>
+
+          <section class="view" id="view-overview">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · OVERVIEW</span>
+                <h1>Executive Overview &amp; Leads</h1>
+                <p class="sub">Cross-table KPIs and live client inquiries from PostgreSQL.</p>
+              </div>
+              <button type="button" class="btn btn-primary open-add-btn">
+                <i class="fa-solid fa-plus"></i> Add New House
+              </button>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi"><span>TOTAL PROFIT</span><strong id="ovProfit">0 DZD</strong><small>Closed-deal commissions</small></div>
+              <div class="card kpi"><span>ACTIVE LISTINGS</span><strong id="ovActive">0</strong><small>Status: available</small></div>
+              <div class="card kpi"><span>CLOSED DEALS</span><strong id="ovClosed">0</strong><small>Sold &amp; Rented</small></div>
+              <div class="card kpi"><span>PENDING INQUIRIES</span><strong id="ovPending">0</strong><small>Status: new</small></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div><h3>Client Inquiries Inbox</h3><p class="sub">Visit bookings, property questions, and general Contact Us leads</p></div>
+                <select id="inqStatusFilter" class="input w-auto">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>CLIENT</th><th>TYPE</th><th>PROPERTY</th><th>PREFERRED DATE</th><th>MESSAGE</th><th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inqBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view active" id="view-houses">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · PROPERTY CATALOG</span>
+                <h1>Manage Houses &amp; Listings</h1>
+                <p class="sub">Oversee active real estate inventory, adjust pricing, and publish new residences.</p>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-outline" id="exportCsvBtn">
+                  <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-primary open-add-btn">
+                  <i class="fa-solid fa-plus"></i> Add New House
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi"><span>TOTAL INVENTORY</span><strong id="invTotal">0</strong><small>Properties</small></div>
+              <div class="card kpi"><span>ACTIVE LISTINGS</span><strong id="invActive">0</strong><small>Available on site</small></div>
+              <div class="card kpi"><span>PENDING / SOLD</span><strong id="invClosed">0</strong><small>Pending, Sold &amp; Rented</small></div>
+              <div class="card kpi"><span>TOTAL PORTFOLIO VALUE</span><strong id="invValue">0 DZD</strong><small>Combined listing value</small></div>
+            </div>
+
+            <div class="card">
+              <div class="filter-bar">
+                <div class="pill-group">
+                  <button type="button" class="pill-tab active" data-type="all">All</button>
+                  <button type="button" class="pill-tab" data-type="sale">For Sale</button>
+                  <button type="button" class="pill-tab" data-type="rent">For Rent</button>
+                </div>
+                <input type="text" id="houseSearch" class="input" placeholder="Search property or location..." />
+                <select id="houseStatusFilter" class="input w-auto">
+                  <option value="all">All Statuses</option>
+                  <option value="available">Available</option>
+                  <option value="pending">Pending</option>
+                  <option value="sold">Sold</option>
+                  <option value="rented">Rented</option>
+                </select>
+                <select id="housePriceFilter" class="input w-auto">
+                  <option value="all">Price Range</option>
+                  <option value="under-50000">Under 50,000 DZD</option>
+                  <option value="under-5000000">Under 5,000,000 DZD</option>
+                  <option value="over-5000000">5,000,000+ DZD</option>
+                </select>
+                <span class="showing" id="showingCount">SHOWING 0 OF 0 PROPERTIES</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>PHOTO</th><th>PROPERTY &amp; LOCATION</th><th>TYPE</th><th>LISTING PRICE</th><th>SPECIFICATIONS</th><th>STATUS</th><th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="housesBody"></tbody>
+                </table>
+              </div>
+              <p class="tip-note"><i class="fa-solid fa-circle-info"></i> Tip: Changes made to property status or pricing sync to the public website immediately.</p>
+            </div>
+          </section>
+
+          <section class="view" id="view-analytics">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · TRAFFIC</span>
+                <h1>Visitors &amp; Analytics</h1>
+                <p class="sub">Daily website visitors, property detail views, and inquiry conversion.</p>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi"><span>WEBSITE VISITORS</span><strong id="anVisitors">0</strong><small>analytics.total_visitors</small></div>
+              <div class="card kpi"><span>PROPERTY VIEWS</span><strong id="anViews">0</strong><small>analytics.property_views</small></div>
+              <div class="card kpi"><span>INQUIRIES RECEIVED</span><strong id="anInquiries">0</strong><small>analytics.inquiries_received</small></div>
+              <div class="card kpi"><span>CONVERSION RATE</span><strong id="anRate">0%</strong><small>Inquiries / Visitors</small></div>
+            </div>
+
+            <div class="card mb-16">
+              <h3>Website Visitors Traffic Trends</h3>
+              <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <h3>Daily Analytics Log</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>DATE</th><th>VISITORS</th><th>PROPERTY VIEWS</th><th>INQUIRIES</th><th>DAILY PROFIT</th></tr></thead>
+                  <tbody id="analyticsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-profits">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · REVENUE</span>
+                <h1>Profits &amp; Sales</h1>
+                <p class="sub">Agency commissions earned from sold and rented properties.</p>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi"><span>TOTAL COMMISSION</span><strong id="prTotal">0 DZD</strong><small>Sum of daily_profit</small></div>
+              <div class="card kpi"><span>CLOSED DEALS</span><strong id="prClosed">0</strong><small>Sold &amp; Rented units</small></div>
+              <div class="card kpi"><span>AVG COMMISSION</span><strong id="prAvg">0 DZD</strong><small>Per closed deal</small></div>
+              <div class="card kpi"><span>PIPELINE VALUE</span><strong id="prPending">0 DZD</strong><small>Potential commission (active)</small></div>
+            </div>
+
+            <div class="card mb-16">
+              <h3>Monthly Profits &amp; Commission</h3>
+              <div class="chart-wrap"><canvas id="profitChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <h3>Recent Closed Deals &amp; Commissions</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>PROPERTY</th><th>TYPE</th><th>DEAL PRICE</th><th>COMMISSION (PROFIT)</th><th>STATUS</th></tr></thead>
+                  <tbody id="closedDealsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-admins">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · ACCESS</span>
+                <h1>Admin Accounts</h1>
+                <p class="sub">Authenticated agency staff records from the PostgreSQL <code>admins</code> table.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>ID</th><th>FULL NAME</th><th>EMAIL</th><th>CREATED AT</th><th>ROLE</th></tr></thead>
+                  <tbody id="adminsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-bg" id="houseModal" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">Add New House to Website</h2>
+            <p class="sub">Publish a new residence to the public showcase catalog</p>
+          </div>
+          <button type="button" class="icon-btn" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <form id="houseForm" class="form-grid">
+          <label class="span-2">Property Title *
+            <input type="text" id="pTitle" class="input" maxlength="200" placeholder="e.g. Modern Duplex Villa with Sea View" required />
+          </label>
+
+          <div class="field-box">
+            <span>Listing Type *</span>
+            <div class="seg-toggle">
+              <button type="button" class="seg-btn active" data-lt="sale">For Sale</button>
+              <button type="button" class="seg-btn" data-lt="rent">For Rent</button>
+            </div>
+            <input type="hidden" id="pListingType" value="sale" />
+          </div>
+
+          <label>Listing Category *
+            <select id="pCategory" class="input" required>
+              <option value="villa">Villa</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="land">Land</option>
+              <option value="commercial">Commercial</option>
+            </select>
+          </label>
+
+          <label id="rentPeriodWrap" hidden>Rent Period *
+            <select id="pRentPeriod" class="input">
+              <option value="">Select billing cycle</option>
+              <option value="daily">Daily</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </label>
+
+          <label>Status *
+            <select id="pStatus" class="input" required>
+              <option value="available">Available</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+              <option value="rented">Rented</option>
+            </select>
+          </label>
+
+          <label class="span-2">Full Address / Location *
+            <input type="text" id="pLocation" class="input" maxlength="120" placeholder="e.g. Hydra, Algiers" required />
+          </label>
+
+          <label>Listing Price (DZD) *
+            <input type="number" id="pPrice" class="input" min="0" step="0.01" placeholder="4400000" required />
+          </label>
+
+          <label>Agency Profit / Commission (DZD)
+            <input type="number" id="pProfit" class="input" min="0" step="0.01" value="0" />
+          </label>
+
+          <div class="grid-3 span-2">
+            <label>Bedrooms<input type="number" id="pBeds" class="input" min="0" value="0" /></label>
+            <label>Bathrooms<input type="number" id="pBaths" class="input" min="0" value="0" /></label>
+            <label>Area (m²) *<input type="number" id="pArea" class="input" min="1" step="0.01" required /></label>
+          </div>
+
+          <label class="span-2">Features / Amenities (comma separated)
+            <input type="text" id="pFeatures" class="input" placeholder="Pool, Garage, Garden, Sea View" />
+          </label>
+
+          <label class="span-2">Property Description *
+            <textarea id="pDesc" class="input" rows="3" placeholder="Full property description..." required></textarea>
+          </label>
+
+          <div class="field-box span-2">
+            <span>Property Photos</span>
+            <div class="dropzone" id="dropZone">
+              <input type="file" id="pImages" accept="image/*" multiple hidden />
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <strong>Drag &amp; Drop House Photos here</strong>
+              <small>Supports JPG, PNG, WEBP — first photo is the cover image</small>
+            </div>
+            <div class="preview-row" id="imgPreview"></div>
+          </div>
+
+          <p class="err span-2" id="modalErr" hidden></p>
+
+          <div class="modal-foot span-2">
+            <button type="button" class="btn btn-outline" id="cancelModalBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">Publish House</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -25,6 +25,7 @@ router.post('/', async (req, res) => {
     return res.status(400).json({ error: 'Invalid inquiry' });
   const errors = [];
 
+  if(client_name?.length>100 || client_phone?.length>30 || client_email?.length>150 || message?.length>5000) errors.push('Contact details exceed the permitted length');
   if (!client_name?.trim()) errors.push('client_name is required');
   if (!client_email?.trim() || !EMAIL_REGEX.test(client_email.trim()))
     errors.push('A valid client_email is required');
@@ -63,7 +64,7 @@ router.post('/', async (req, res) => {
 
   if (propertyId) {
     const { rowCount } = await pool.query(
-      'SELECT 1 FROM properties WHERE id = $1',
+      "SELECT 1 FROM properties WHERE id = $1 AND status='available'",
       [propertyId]
     );
     if (rowCount === 0) {

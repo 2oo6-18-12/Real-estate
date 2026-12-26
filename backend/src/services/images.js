@@ -39,6 +39,8 @@ export async function addImage(req, res) {
       limitInputPixels: 25000000,
       failOn: 'warning',
     });
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(req.file.mimetype))
+      throw new Error();
     const { format, pages } = await image.metadata();
     if (!['jpeg', 'png', 'webp'].includes(format) || pages > 1)
       throw new Error();

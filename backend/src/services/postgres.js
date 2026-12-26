@@ -22,6 +22,7 @@ export async function snapshot() {
     status: r.status === 'pending' ? 'reserved' : r.status,
     area: Number(r.area_sqm),
     rooms: r.bedrooms,
+    bathrooms: r.bathrooms,
     price: Number(r.price),
     images: r.images ?? [],
     rentPeriod: r.rent_period,
@@ -69,10 +70,11 @@ export async function persist(data) {
           createdAt: p.createdAt,
           updatedAt: p.updatedAt,
         }),
+        p.bathrooms ?? 0,
         p.id,
       ];
       const cols =
-        'title,description,location,property_category,listing_type,status,area_sqm,bedrooms,price,images,rent_period,latitude,longitude,coordinates_verified,admin_meta'.split(
+        'title,description,location,property_category,listing_type,status,area_sqm,bedrooms,price,images,rent_period,latitude,longitude,coordinates_verified,admin_meta,bathrooms'.split(
           ','
         );
       if (!old)
@@ -89,7 +91,7 @@ export async function persist(data) {
           await client.query(
             'UPDATE properties SET ' +
               cols.map((c, i) => c + '=$' + (i + 1)) +
-              ' WHERE api_id=$16 AND xmin::text = $17',
+              ' WHERE api_id=$17 AND xmin::text = $18',
             [...values, before.versions.get(old.id)]
           )
         ).rowCount

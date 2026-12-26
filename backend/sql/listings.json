@@ -1,0 +1,162 @@
+[
+  {
+    "id": 1,
+    "title": "Villa Serenita",
+    "description": "Contemporary five-bedroom villa featuring floor-to-ceiling glass walls, an infinity pool, and landscaped outdoor lounge.",
+    "listing_type": "sale",
+    "rent_period": null,
+    "property_category": "villa",
+    "price": 89000000,
+    "bedrooms": 5,
+    "bathrooms": 6,
+    "area_sqm": 520,
+    "location": "Hydra, Algiers",
+    "images": [
+      "/Picture/photo-1613490493576-7fde63acd811.jpg"
+    ],
+    "features": [
+      "Pool",
+      "Garage",
+      "Garden",
+      "Smart Home"
+    ],
+    "status": "available",
+    "coordinates": [
+      36.745,
+      3.04
+    ]
+  },
+  {
+    "id": 2,
+    "title": "The Azure Apartment",
+    "description": "Sunlit luxury apartment overlooking the bay with open-plan kitchen, concierge access, and private balcony.",
+    "listing_type": "rent",
+    "rent_period": "monthly",
+    "property_category": "apartment",
+    "price": 115000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "area_sqm": 210,
+    "location": "Canastel, Oran",
+    "images": [
+      "/Picture/photo-1512917774080-9991f1c4c750.jpg"
+    ],
+    "features": [
+      "Balcony",
+      "Gym",
+      "24/7 Security",
+      "Parking"
+    ],
+    "status": "available",
+    "coordinates": [
+      35.761,
+      -0.58
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Sunset Ridge Family House",
+    "description": "Spacious architectural family house with warm timber interiors, private courtyard, and quiet neighborhood views.",
+    "listing_type": "sale",
+    "rent_period": null,
+    "property_category": "house",
+    "price": 51000000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "area_sqm": 380,
+    "location": "Dely Ibrahim, Algiers",
+    "images": [
+      "/Picture/photo-1600607687939-ce8a6c25118c.jpg"
+    ],
+    "features": [
+      "Garage",
+      "Garden",
+      "Fireplace"
+    ],
+    "status": "available",
+    "coordinates": [
+      36.755,
+      2.98
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Horizon Business Tower Suite",
+    "description": "Turnkey commercial office floor in a central business district with conference rooms and high-speed fiber.",
+    "listing_type": "rent",
+    "rent_period": "monthly",
+    "property_category": "commercial",
+    "price": 225000,
+    "bedrooms": 0,
+    "bathrooms": 2,
+    "area_sqm": 450,
+    "location": "Bab Ezzouar, Algiers",
+    "images": [
+      "/Picture/photo-1497366216548-37526070297c.jpg"
+    ],
+    "features": [
+      "Reception",
+      "Meeting Rooms",
+      "Elevator",
+      "Parking"
+    ],
+    "status": "available",
+    "coordinates": [
+      36.721,
+      3.18
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Coastal Hillside Development Plot",
+    "description": "Cleared residential land parcel with utilities on site and direct paved road access, ready for custom construction.",
+    "listing_type": "sale",
+    "rent_period": null,
+    "property_category": "land",
+    "price": 32000000,
+    "bedrooms": 0,
+    "bathrooms": 0,
+    "area_sqm": 1200,
+    "location": "Tipaza Coast, Tipaza",
+    "images": [
+      "/Picture/photo-1500382017468-9049fed747ef.jpg"
+    ],
+    "features": [
+      "Road Access",
+      "Utilities Ready",
+      "Ocean View"
+    ],
+    "status": "available",
+    "coordinates": [
+      36.592,
+      2.44
+    ]
+  },
+  {
+    "id": 6,
+    "title": "The Glass Pavilion Villa",
+    "description": "Minimalist serviced villa for lease with private courtyard pool, chef kitchen, and indoor-outdoor dining terrace.",
+    "listing_type": "rent",
+    "rent_period": "monthly",
+    "property_category": "villa",
+    "price": 190000,
+    "bedrooms": 4,
+    "bathrooms": 5,
+    "area_sqm": 460,
+    "location": "Tichy, Bejaia",
+    "images": [
+      "/Picture/photo-1600585154526-990dced4db0d.jpg"
+    ],
+    "features": [
+      "Pool",
+      "Furnished",
+      "Garden",
+      "Garage"
+    ],
+    "status": "available",
+    "coordinates": [
+      36.666,
+      5.16
+    ]
+  }
+]

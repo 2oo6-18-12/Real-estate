@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-26T16:12:59.641Z",
+  "environment": {
+    "node": "v26.15.0",
+    "platform": "win32",
+    "storage": "temporary local JSON",
+    "concurrency": 4
+  },
+  "limitations": "Loopback synthetic fixtures; excludes PostgreSQL, proxy, TLS, Gemini and production infrastructure.",
+  "results": [
+    {
+      "scenario": "health",
+      "requests": 30,
+      "successful": 30,
+      "expectedErrors": 0,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 9.87,
+      "p50Ms": 7.86,
+      "p95Ms": 20.24,
+      "requestsPerSecond": 388.49
+    },
+    {
+      "scenario": "catalog",
+      "requests": 30,
+      "successful": 30,
+      "expectedErrors": 0,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 6.85,
+      "p50Ms": 6.35,
+      "p95Ms": 11.36,
+      "requestsPerSecond": 559.61
+    },
+    {
+      "scenario": "filters",
+      "requests": 30,
+      "successful": 30,
+      "expectedErrors": 0,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 5.82,
+      "p50Ms": 5.89,
+      "p95Ms": 6.56,
+      "requestsPerSecond": 651.07
+    },
+    {
+      "scenario": "dashboard",
+      "requests": 30,
+      "successful": 30,
+      "expectedErrors": 0,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 8.08,
+      "p50Ms": 7.96,
+      "p95Ms": 11.09,
+      "requestsPerSecond": 478.03
+    },
+    {
+      "scenario": "protected",
+      "requests": 10,
+      "successful": 0,
+      "expectedErrors": 10,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 7.02,
+      "p50Ms": 7.24,
+      "p95Ms": 8.41,
+      "requestsPerSecond": 496.15
+    },
+    {
+      "scenario": "invalid range",
+      "requests": 10,
+      "successful": 0,
+      "expectedErrors": 10,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 12.19,
+      "p50Ms": 12.26,
+      "p95Ms": 15.74,
+      "requestsPerSecond": 282.34
+    },
+    {
+      "scenario": "search",
+      "requests": 20,
+      "successful": 20,
+      "expectedErrors": 0,
+      "rateLimited": 0,
+      "unexpected": 0,
+      "averageMs": 14.43,
+      "p50Ms": 12.61,
+      "p95Ms": 24.47,
+      "requestsPerSecond": 267.84
+    },
+    {
+      "scenario": "visit limit",
+      "requests": 70,
+      "successful": 60,
+      "expectedErrors": 0,
+      "rateLimited": 10,
+      "unexpected": 0,
+      "averageMs": 6.2,
+      "p50Ms": 5.72,
+      "p95Ms": 10.21,
+      "requestsPerSecond": 631.77
+    }
+  ]
+}

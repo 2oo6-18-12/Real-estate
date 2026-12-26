@@ -51,7 +51,7 @@ test('agency management', async t => {
   const hit=(await found.json()).hits[0];assert.equal(hit.price,item.price);assert.equal(hit.title,item.title);assert.equal(hit.createdBy,undefined);
   const events=await (await call('GET','/security',200)).json();assert.ok(events.some(e=>e.resource==='auth/login'&&e.status===200));
   if(process.env.TEST_VALUATION){
-    const value=await (await call('POST','/valuation',200,{age:12,stationDistance:500,stores:3,latitude:24.98,longitude:121.54})).json();
+    const value=await (await call('POST','/valuation/xindian',200,{age:12,stationDistance:500,stores:3,latitude:24.98,longitude:121.54})).json();
     assert.ok(value.twdPerPing>0);
   }
   await call('PATCH', path, 400, { status: 'rented' });
@@ -68,6 +68,11 @@ test('agency management', async t => {
   await call('POST', images, 415, upload('fake'));
   const png = await sharp({ create: { width: 8, height: 8, channels: 3, background: 'red' } }).png().toBuffer();
   const photo = await (await call('POST', images, 201, upload(png))).json();
+  const publicImage = base.replace('/api/admin','/api/property-images/') + id + '/' + photo.id;
+  assert.equal((await fetch(publicImage)).status,404);
+  await call('PATCH', path, 200, { status: 'available' });
+  assert.equal((await fetch(publicImage)).headers.get('content-type'),'image/webp');
+  await call('PATCH', path, 200, { status: 'sold' });
   const url = images + '/' + photo.id;
   assert.equal((await call('GET', url, 200)).headers.get('content-type'), 'image/webp');
   await call('DELETE', url, 204);

@@ -34,6 +34,7 @@ router.get('/estimate/:id', async (req, res) => {
         p.status === 'available' &&
         p.type === target.type &&
         p.purpose === target.purpose &&
+        (p.purpose !== 'rent' || p.rentPeriod === target.rentPeriod) &&
         p.city.toLowerCase() === target.city.toLowerCase() &&
         Math.abs(p.area - target.area) <= target.area * 0.5
     )

@@ -1,6 +1,6 @@
 # HorizonEstate
 
-Real estate website and Express API for listings, agency management and investment tools. This branch contains Nasro's backend and standalone tools. Remote main contains additional public frontend pages.
+Real estate website and Express API for listings, agency management and investment tools. This branch contains Nasro's backend, standalone tools and the public frontend synchronized from main.
 
 ## Team responsibilities
 
@@ -27,7 +27,7 @@ The allocation below preserves team credits. Cloudinary, visitor tracking and da
 
 HTML, CSS and vanilla JavaScript frontend. Node.js, Express, pg, Zod, Multer and Sharp backend. PostgreSQL integration and local JSON development storage. bcrypt database passwords, scrypt local accounts and JWT session cookies. Uploads use local WebP storage. Python, pandas and scikit-learn provide experimental Taiwan valuation in TWD per ping.
 
-Implemented APIs cover property CRUD, uploads, finance entries and analytics, comparable-listing estimates, catalog, inquiries, optional Gemini search and audit events. Standalone tools include map, calculator, chat, details, login, security events and valuation. Full admin dashboard, lead-status workflow and visitor analytics remain pending. Three tests and authenticated valuation passed locally. PostgreSQL and production deployment remain unverified.
+Implemented APIs cover property CRUD, uploads, finance entries and analytics, comparable-listing estimates, catalog, inquiries, optional Gemini search and audit events. Standalone tools include map, calculator, chat, details, login, security events and valuation. Protected dashboard statistics and privacy-conscious visitor tracking are implemented. The frontend dashboard and lead-status workflow remain team integration tasks. Four tests, including authenticated valuation, pass locally. PostgreSQL and production deployment remain unverified.
 
 ## Structure
 
@@ -61,16 +61,26 @@ See [API payloads and commands](backend/README.md) and [integration, hosting and
 
 ## Git workflow
 
-main holds production and dev holds integration. backend/nasro and backend/oussama hold backend work. frontend awaits team agreement. Preserve for-sale and existing history. Push matching feature branches and open reviewed PRs into dev. Release through a separate tested PR into main. Existing dev predates latest main and needs a reviewed frontend integration PR.
+main holds production and dev holds integration. backend/nasro and backend/oussama hold backend work. frontend awaits team agreement. Preserve for-sale and existing history. Push matching feature branches and open reviewed PRs into dev. Release through a separate tested PR into main. dev was fast-forwarded to main ecb1b68 and merged into backend/nasro.
 
 ## Deployment and integration plan
 
 1. Obtain and test the original PostgreSQL schema on a disposable database.
 2. Reconcile authentication and image contracts. Remote main script.js hardcodes localhost:5000, posts to /api/admin/login, expects a localStorage token and redirects to missing admin-dashboard.html. This backend uses /api/admin/auth/login and HttpOnly cookies.
-3. Bring frontend changes into dev through review. Public pages exist on main but are absent locally. README.md has overlapping additions. Backend paths have no overlap with current main. Review Oussama's unpublished endpoints before integration. catalog.js selects one local or PostgreSQL catalog implementation.
+3. Bring frontend changes into dev through review. Public pages are now synchronized locally. README.md integration preserves team credits and implementation details. Backend paths have no overlap with current main. Review Oussama's unpublished endpoints before integration. catalog.js selects one local or PostgreSQL catalog implementation.
 4. Configure PUBLIC_ORIGINS and estate-tools/config.mjs for real deployment origins. Serve public frontend statically, Express behind HTTPS and admin tools on the backend origin. Set NODE_ENV=production, preserve upload storage and use one process while session revocation and throttling are process-local.
 5. Verify complete user flows, database behavior and production deployment before release.
 
 Owner actions include confirming collaborator access and protecting main with required PRs, one approving review, force pushes disabled and branch deletion disabled. nasrobhd has push and triage access, without admin or maintain.
 
 The existing team schedule targets December 25 launch, December 17 feature freeze and December 23 demo data. Readiness depends on the integration work above.
+
+Dashboard contracts, tracking, authentication and verification results are documented in [backend integration](backend/INTEGRATION.md).
+
+## Current review status ? December 26, 2026
+
+The current working tree includes the public frontend, admin dashboard, baseline PostgreSQL schema and synthetic DZD demonstration. Earlier descriptions of these files as absent are superseded by this status. The original Xindian Random Forest, metrics and training scripts are preserved under backend/ml/xindian. Synthetic DZD estimates have no verified market accuracy.
+
+Four automated suites and syntax checks passed. The isolated local load test sent 230 requests with concurrency four, 200 successful responses, 20 expected validation/authentication failures and 10 expected rate limits, with zero unexpected failures. Results are in backend/load-results.json.
+
+The current baseline and seed changes require database-backed integration review. No development database connection was available for this verification, so the browser/PostgreSQL QA script was not run. Production remains unverified. dev was updated to main 6c870fe. Team review is required before integrating the separate dashboard implementations from main and this branch.

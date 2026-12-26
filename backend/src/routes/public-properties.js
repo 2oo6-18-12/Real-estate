@@ -6,7 +6,7 @@ const router = express.Router();
 const PUBLIC_COLUMNS = `
   id, title, description, listing_type, rent_period, property_category,
   price::float8 AS price, bedrooms, bathrooms, area_sqm::float8 AS area_sqm,
-  location, images, features, status, latitude::float8 AS latitude, longitude::float8 AS longitude, coordinates_verified`;
+  location, ARRAY(SELECT CASE WHEN img ~ '^[0-9a-f-]{36}$' THEN '/api/property-images/'||id||'/'||img ELSE img END FROM unnest(images) img) AS images, features, status, latitude::float8 AS latitude, longitude::float8 AS longitude, coordinates_verified`;
 
 router.get('/', async (req, res) => {
   const { type, category, minPrice, maxPrice, beds, location } = req.query;
@@ -35,11 +35,15 @@ router.get('/', async (req, res) => {
   if (location)
     addFilter('(location ILIKE ? OR title ILIKE ?)', `%${location}%`);
 
+  const {page='1', limit, sort='newest'}=req.query;
+  const order={newest:'id DESC','price-asc':'price ASC,id DESC','price-desc':'price DESC,id DESC'};
+  if (!Object.hasOwn(order,sort) || !/^[1-9][0-9]{0,5}$/.test(page) || (limit!==undefined && (!/^[1-9][0-9]{0,2}$/.test(limit)||Number(limit)>100))) return res.status(400).json({error:'Invalid pagination or sort'});
+  const pagination=limit===undefined?'':' LIMIT '+Number(limit)+' OFFSET '+((Number(page)-1)*Number(limit));
   const sql = `
     SELECT ${PUBLIC_COLUMNS}
     FROM properties
     WHERE ${conditions.join(' AND ')}
-    ORDER BY id DESC`;
+    ORDER BY ${order[sort]}${pagination}`;
 
   const { rows } = await pool.query(sql, values);
   res.json({ success: true, count: rows.length, data: rows });

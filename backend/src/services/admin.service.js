@@ -55,6 +55,7 @@ export async function authenticate(email, password) {
         ? { email: rows[0].email, role: 'admin' }
         : null;
     }
+    return null;
   }
   accounts ??= loadAccounts();
   if (!accounts.length) return null;

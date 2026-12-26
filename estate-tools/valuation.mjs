@@ -1,10 +1,7 @@
-import { submit, request } from './client.mjs';
-submit(async (fields) => {
-  const out = document.querySelector('output');
-  out.textContent = '';
-  const r = await request(
-    '/admin/valuation',
-    Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, Number(v)]))
-  );
-  out.textContent = r.twdPerPing.toLocaleString() + ' TWD per ping (3.3 m²)';
+import {request,submit,node} from './client.mjs';
+submit(async input=>{
+  for(const key of ['area','bedrooms','bathrooms','age','floor','parking','amenities']) input[key]=Number(input[key]);
+  const v=await request('/valuation',input);
+  const money=n=>n.toLocaleString()+' DZD'+(v.period==='month'?' / month':'');
+  document.querySelector('#results').replaceChildren(node('h2',money(v.estimate)),node('p','90% synthetic prediction interval · '+money(v.lower)+' to '+money(v.upper)),node('p',[input.city,input.category,input.area+' m²',input.condition,input.age+' years old'].join(' · ')));
 });

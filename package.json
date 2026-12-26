@@ -1,24 +1,16 @@
 {
-  "name": "horizon-real-estate",
+  "name": "horizonestate",
+  "private": true,
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "workspaces": [
+    "backend"
+  ],
   "scripts": {
-    "start": "node src/server.js",
-  "dev": "nodemon src/server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "bcrypt": "^6.0.0",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.10",
-    "express": "^5.3.0",
-    "pg": "^8.23.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
+    "start": "npm start -w backend",
+    "migrate": "npm run migrate -w backend",
+    "seed": "npm run seed -w backend",
+    "admin:setup": "npm run admin:setup -w backend",
+    "test": "npm test -w backend",
+    "lint": "node backend/scripts/lint.mjs"
   }
 }

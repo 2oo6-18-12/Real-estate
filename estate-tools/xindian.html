@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Xindian residential valuation · HorizonEstate</title>
+    <link rel="stylesheet" href="./tools.css" />
+  </head>
+  <body>
+    <header>HorizonEstate <span>/ Agency tools</span></header>
+    <main>
+      <h1>Xindian residential valuation</h1>
+      <p>
+        Historical asking-price comparison is available separately. This model
+        estimates transaction value per ping in Xindian, Taiwan, using 2012–2013
+        sales.
+      </p>
+      <form>
+        <label
+          >Building age (years)<input
+            name="age"
+            type="number"
+            required
+            step="any"
+            min="0"
+            max="44" /></label
+        ><label
+          >Distance to metro (m)<input
+            name="stationDistance"
+            type="number"
+            required
+            step="any"
+            min="0"
+            max="6500" /></label
+        ><label
+          >Nearby convenience stores<input
+            name="stores"
+            type="number"
+            required
+            step="any"
+            min="0"
+            max="10" /></label
+        ><label
+          >Latitude<input
+            name="latitude"
+            type="number"
+            required
+            step="any"
+            min="24.93"
+            max="25.02" /></label
+        ><label
+          >Longitude<input
+            name="longitude"
+            type="number"
+            required
+            step="any"
+            min="121.47"
+            max="121.57" /></label
+        ><button>Estimate unit value</button>
+      </form>
+      <output id="results"></output>
+      <p id="notice" role="status"></p>
+    </main>
+    <script type="module" src="./xindian.mjs"></script>
+  </body>
+</html>

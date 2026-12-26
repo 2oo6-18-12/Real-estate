@@ -90,12 +90,11 @@ function totals(entries) {
   };
 }
 
-router.get('/analytics', validate(range, 'query'), async (req, res) => {
-  const { properties, entries } = await readStore();
-  const active = select(entries, req.input).filter((e) => !e.voidedAt);
+export function financialAnalytics({ properties, entries }, filters = {}) {
+  const active = select(entries, filters).filter((e) => !e.voidedAt);
   const months = Object.groupBy(active, (e) => e.date.slice(0, 7));
   const inventory = properties.filter(
-    (p) => !req.input.propertyId || p.id === req.input.propertyId
+    (p) => !filters.propertyId || p.id === filters.propertyId
   );
   const counts = (field) =>
     Object.fromEntries(
@@ -103,7 +102,7 @@ router.get('/analytics', validate(range, 'query'), async (req, res) => {
         ([key, items]) => [key, items.length]
       )
     );
-  res.json({
+  return {
     currency: 'DZD',
     ...totals(active),
     monthly: Object.keys(months)
@@ -116,7 +115,11 @@ router.get('/analytics', validate(range, 'query'), async (req, res) => {
       byCity: counts('city'),
       byPurpose: counts('purpose'),
     },
-  });
+  };
+}
+
+router.get('/analytics', validate(range, 'query'), async (req, res) => {
+  res.json(financialAnalytics(await readStore(), req.input));
 });
 
 export default router;

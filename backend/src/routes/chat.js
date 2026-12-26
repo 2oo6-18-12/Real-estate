@@ -76,7 +76,8 @@ router.post(
     const ranked = rank(rows, req.input.message);
     const hits = (ranked.length ? ranked : Object.keys(f).length ? rows : [])
       .slice(0, 5)
-      .map(({ title, price, city, type, purpose, rooms, rentPeriod }) => ({
+      .map(({ id,publicId,title, price, city, type, purpose, rooms, rentPeriod }) => ({
+        id:publicId??id,
         title,
         price,
         city,

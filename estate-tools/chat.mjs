@@ -28,6 +28,9 @@ submit(async ({ message, ...fields }) => {
           .join(' · ')
       )
     );
+    const link=node('a','View listing');
+    link.href='./details.html?id='+encodeURIComponent(p.id);
+    card.append(link);
     results.append(card);
   }
 });

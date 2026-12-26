@@ -93,3 +93,19 @@ input:focus-visible,
 select:focus-visible {
   outline: 3px solid #ab522d;
 }
+
+@font-face{font-family:Jakarta;src:url("/assets/jakarta.woff2");font-weight:200 800;font-display:swap}
+body{font-family:Jakarta,system-ui,sans-serif}
+header,main{max-width:1140px}
+header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.identity{display:flex;gap:.65rem;align-items:center;color:#18181b;font-weight:800;text-decoration:none}
+.identity img{width:45px;height:45px;border-radius:50%;object-fit:cover}
+nav,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+nav a{font-size:.9rem;font-weight:650}
+h1{font:750 clamp(1.9rem,4vw,3rem)/1.15 Jakarta,sans-serif;letter-spacing:-.045em}
+section{border-top:1px solid #cfc4b9;margin-top:2rem;padding-top:1rem}
+button{width:auto;font-weight:600}.actions button{padding:.4rem .65rem}.actions{margin-top:.7rem}
+input,select{min-width:0}input[type=checkbox]{width:auto}.row-photo{width:96px;height:68px;object-fit:cover}
+#totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+output{display:block;margin:1rem 0}#notice{color:#873509}article{overflow-wrap:anywhere}
+[hidden]{display:none!important}

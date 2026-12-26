@@ -72,6 +72,10 @@ GET `/finance/entries` includes voided records. Correct mistakes with POST `/fin
 
 ### Local data
 
-The development adapter stores JSON and images under Git-ignored `backend/data/`. Run a single process and keep the directory private. Production mode returns 503 for agency data routes unless `ESTATE_DATA_DIR` is explicitly set. Setting it selects a local directory only. PostgreSQL integration and multi-process storage remain separate work. Tests isolate their data in a temporary directory.
+The development adapter stores JSON and images under Git-ignored `backend/data/`. Run a single process and keep the directory private. Production mode returns 503 for agency data routes unless `ESTATE_DATA_DIR` is explicitly set. Setting it selects a local directory only. PostgreSQL is selected when DATABASE_URL exists. Real database validation and multi-process session support remain pending. Tests isolate their data in a temporary directory.
 
 See [PostgreSQL, deployment and public tools](INTEGRATION.md) for integrated operation.
+
+## Dashboard and visits
+
+GET /api/admin/stats combines inventory, financial totals, visitors and recent audit activity. POST /api/visits accepts anonymous events. See INTEGRATION.md for full contracts and privacy semantics. Run npm run test:load for a disposable loopback load test, with results in load-results.json.

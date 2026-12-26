@@ -1,7 +1,11 @@
+import { readStore } from './services/store.js';
+import { imagePath } from './services/images.js';
+import visitors from './routes/visitors.js';
 import cors from 'cors';
 import { fileURLToPath } from 'node:url';
 import { audit } from './services/audit.js';
 import { pool } from './services/postgres.js';
+import valuation from './routes/valuation.js';
 import catalog from './routes/catalog.js';
 import inquiries from './routes/public-inqueries.js';
 import chat from './routes/chat.js';
@@ -16,7 +20,7 @@ app.use(
     referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
     contentSecurityPolicy: {
       directives: {
-        imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org'],
+        imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org', 'https://images.unsplash.com'],
         upgradeInsecureRequests: app.get('env') === 'production' ? [] : null,
       },
     },
@@ -32,7 +36,7 @@ app.use(
       cb(
         null,
         !origin ||
-          (process.env.PUBLIC_ORIGINS || 'https://2oo6-18-12.github.io')
+          (process.env.PUBLIC_ORIGINS || '')
             .split(',')
             .includes(origin)
       ),
@@ -53,7 +57,22 @@ app.use(
   (req, res, next) => (pool ? next() : res.sendStatus(503)),
   inquiries
 );
+app.use('/api/valuation', valuation);
 app.use('/api/chat', chat);
+app.use('/api/visits', visitors);
+app.get('/api/property-images/:propertyId/:imageId', async (req, res) => {
+  const property = (await readStore()).properties.find(p =>
+    (p.id === req.params.propertyId || String(p.publicId) === req.params.propertyId) &&
+    p.status === 'available');
+  if (!property || !property.images.includes(req.params.imageId)) return res.sendStatus(404);
+  res.sendFile(imagePath(req.params.imageId));
+});
+const root = fileURLToPath(new URL('../../', import.meta.url));
+app.use('/Picture', express.static(root + '/Picture'));
+app.use('/assets', express.static(root + '/assets'));
+app.get(['/','/index.html','/admin-login.html','/admin-dashboard.html','/properties.html','/for-sale.html','/for-rent.html','/contact.html','/property-details.html','/script.js','/data.js','/style.css'], (req,res) => {
+  res.sendFile(req.path === '/' ? 'index.html' : req.path.slice(1), {root});
+});
 app.use((error, req, res, next) => {
   if (res.headersSent) return next(error);
   const status =

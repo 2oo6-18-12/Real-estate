@@ -21,6 +21,8 @@ const property = z.strictObject({
   purpose: z.enum(['sale', 'rent']),
   price: amount,
   area: z.number().positive().max(1e8),
+  rentPeriod: z.enum(['daily','monthly','yearly']).nullable().optional(),
+  bathrooms: z.int().min(0).max(100).optional(),
   rooms: z.int().min(0).max(1000).optional(),
   address: z.string().trim().max(300).optional(),
   description: z.string().trim().max(5000).optional(),
@@ -115,6 +117,13 @@ router.delete('/:id', async (req, res) => {
   res.sendStatus(204);
 });
 
+router.put('/:id/images', validate(z.strictObject({images:z.array(z.string()).max(12)})),async(req,res)=>{
+  const order=req.input.images;
+  if(JSON.stringify([...order].sort())!==JSON.stringify([...req.property.images].sort())) return res.sendStatus(400);
+  req.property.images=order;
+  await saveStore(req.store);
+  res.json(order);
+});
 router.post('/:id/images', receiveImage, addImage);
 router.param('imageId', async (req, res, next, id) => {
   if (!req.property.images.includes(id)) return res.sendStatus(404);

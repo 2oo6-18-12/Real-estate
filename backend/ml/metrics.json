@@ -1,15 +1,34 @@
 {
-  "train": 286,
-  "test": 128,
-  "cutoff": 2013.4166667,
-  "baseline": {
-    "MAE": 10.856370192307693,
-    "RMSE": 13.239507714942564,
-    "R2": -0.00372673972828097
+  "sale": {
+    "training": 4193,
+    "calibration": 898,
+    "heldOut": 899,
+    "medianBaseline": {
+      "MAE": 9957563,
+      "RMSE": 17304692,
+      "R2": -0.0875
+    },
+    "logLinear": {
+      "MAE": 2814297,
+      "RMSE": 4752217,
+      "R2": 0.918
+    },
+    "intervalCoverage": 0.884
   },
-  "forest": {
-    "MAE": 5.119071050775396,
-    "RMSE": 7.005569413519613,
-    "R2": 0.7189661058779215
+  "rent": {
+    "training": 4207,
+    "calibration": 901,
+    "heldOut": 902,
+    "medianBaseline": {
+      "MAE": 34529,
+      "RMSE": 57583,
+      "R2": -0.1306
+    },
+    "logLinear": {
+      "MAE": 8924,
+      "RMSE": 15092,
+      "R2": 0.9223
+    },
+    "intervalCoverage": 0.899
   }
 }

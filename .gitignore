@@ -34,3 +34,9 @@ customer-data/
 .cache/
 .mypy_cache/
 .ruff_cache/
+
+/backend/ml/xindian/source/
+/backend/ml/xindian/*.joblib
+
+# Local distribution archives may contain private configuration
+/*.zip

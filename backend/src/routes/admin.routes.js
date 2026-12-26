@@ -1,3 +1,6 @@
+import xindian from './xindian.routes.js';
+import office from './office.js';
+import stats from './stats.js';
 import valuation from './valuation.js';
 import { recent } from '../services/audit.js';
 import { Router } from 'express';
@@ -50,6 +53,7 @@ router.post('/auth/login', loginLimit, async (req, res) => {
 
 // All admin routes below this point require a valid session.
 router.use(requireAdmin);
+router.use('/valuation/xindian', xindian);
 router.use('/valuation', valuation);
 router.get('/security', async (req, res) => res.json(await recent()));
 router.get('/auth/me', (req, res) => res.json({ admin: req.admin }));
@@ -64,6 +68,8 @@ router.use((req, res, next) => {
   }
   next();
 });
+router.use(office);
+router.use('/stats', stats);
 router.use('/properties', properties);
 router.use('/finance', finance);
 router.use('/insights', insights);

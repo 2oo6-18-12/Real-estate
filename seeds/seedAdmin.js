@@ -5,7 +5,7 @@ const bcrypt = require('bcrypt')
 async function seedAdmin(){
     const {ADMIN_EMAIL ,ADMIN_PASSWORD} = process.env
     if(!ADMIN_EMAIL || !ADMIN_PASSWORD){
-        console.error('ADMIN_EMAIL and ADMIND_PASSWORD must be set in .env')
+        console.error('ADMIN_EMAIL and ADMIN_PASSWORD must be set in .env')
         process.exit(1)
     }
     try{

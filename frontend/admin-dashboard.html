@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
     <title>Admin Console — HorizonEstate</title>
     <link
       rel="stylesheet"
@@ -13,7 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="admin.css?v=2" />
   </head>
   <body>
     <div class="shell">
@@ -38,6 +40,9 @@
           </button>
           <button type="button" class="nav-btn" data-view="admins">
             <i class="fa-solid fa-user-shield"></i> Admin Accounts
+          </button>
+          <button type="button" class="nav-btn" data-view="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i> Activity Log
           </button>
         </nav>
 
@@ -350,6 +355,39 @@
                 </table>
               </div>
             </div>
+
+            <div class="card mt-16">
+              <div class="card-head">
+                <div>
+                  <h3>Agency Expenses</h3>
+                  <p class="sub">
+                    Total expenses: <strong id="expTotal">0 DZD</strong>. Commission
+                    minus expenses: <strong id="expNet">0 DZD</strong>
+                  </p>
+                </div>
+              </div>
+              <form id="expenseForm" class="expense-form">
+                <input type="date" id="expDate" class="input" aria-label="Date" required />
+                <input type="number" id="expAmount" class="input" min="0.01" step="0.01" placeholder="Amount (DZD)" aria-label="Amount" required />
+                <input type="text" id="expNote" class="input" maxlength="200" placeholder="What was it for?" aria-label="Description" required />
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+              </form>
+              <p class="err" id="expError" hidden></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DATE</th>
+                      <th>DESCRIPTION</th>
+                      <th>AMOUNT</th>
+                      <th>ADDED BY</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expensesBody"></tbody>
+                </table>
+              </div>
+            </div>
           </section>
 
           <section class="view" id="view-admins">
@@ -376,6 +414,31 @@
                     </tr>
                   </thead>
                   <tbody id="adminsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-activity">
+            <div class="page-head">
+              <div>
+                <span class="eyebrow">ADMIN CONSOLE · SECURITY</span>
+                <h1>Activity Log</h1>
+                <p class="sub">Logins and changes made in the dashboard. Shows the last 100.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>ACTION</th>
+                      <th>ADMIN</th>
+                      <th>RESULT</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activityBody"></tbody>
                 </table>
               </div>
             </div>
@@ -478,6 +541,8 @@
               placeholder="4400000"
               required
             />
+            <button type="button" class="link-btn" id="estimateBtn">Suggest a price from similar listings</button>
+            <small class="hint" id="estimateResult" aria-live="polite"></small>
           </label>
 
           <label
@@ -542,6 +607,22 @@
           </label>
 
           <div class="field-box span-2">
+            <span>Position on the Map (optional)</span>
+            <div class="picker-search">
+              <input type="text" id="placeInput" class="input" maxlength="150" placeholder="Search a city, district or street" aria-label="Search a place on the map" />
+              <button type="button" class="btn btn-outline" id="placeBtn">Find</button>
+            </div>
+            <div class="place-results" id="placeResults" aria-live="polite"></div>
+            <div class="picker-map" id="pickerMap"></div>
+            <input type="hidden" id="pLatitude" />
+            <input type="hidden" id="pLongitude" />
+            <div class="row">
+              <small class="hint" id="pickerText">Search a place, or click on the map.</small>
+              <button type="button" class="link-btn" id="clearPosition" hidden>Remove position</button>
+            </div>
+          </div>
+
+          <div class="field-box span-2">
             <span>Property Photos</span>
             <div class="dropzone" id="dropZone">
               <input
@@ -576,6 +657,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="data.js"></script>
-    <script src="admin.js"></script>
+    <script src="vendor/leaflet.js"></script>
+    <script src="admin.js?v=2"></script>
+    <script src="admin-tools.js?v=2"></script>
   </body>
 </html>

@@ -174,10 +174,7 @@ if (propertyGrid) {
     } else if (selectedBudget === "rent-under-30000") {
       budgetType = "rent";
       maxPrice = 30000;
-    } else if (
-      selectedBudget === "sale-under-3000000" ||
-      selectedBudget === "sale-over-3000000"
-    ) {
+    } else if (selectedBudget === "sale-over-3000000") {
       budgetType = "sale";
       minPrice = 3000000;
     } else if (selectedBudget === "sale-over-9000000") {
@@ -477,7 +474,7 @@ if (propertyDetailsRoot) {
     }
 
     if (advisoryPhoneText) {
-      advisoryPhoneText.innerHTML = `<i class="fa-solid fa-phone"></i> +213 0665566780`;
+      advisoryPhoneText.innerHTML = `<i class="fa-solid fa-phone"></i> +213 665 56 67 80`;
     }
     if (advisoryEmailText) {
       advisoryEmailText.innerHTML = `<i class="fa-solid fa-envelope"></i> contact@horizonestate.com`;

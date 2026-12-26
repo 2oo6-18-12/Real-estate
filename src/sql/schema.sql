@@ -2,7 +2,6 @@
 -- PostgreSQL database dump
 --
 
-\restrict ycp75djfDaZP836AvuwKd5RlAwEhgpidKiez2IvQ7MUyCTTdwngWyHYgDdG6Ykj
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -12,7 +11,6 @@
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
-SET transaction_timeout = 0;
 SET client_encoding = 'UTF8';
 SET standard_conforming_strings = on;
 SELECT pg_catalog.set_config('search_path', '', false);
@@ -39,8 +37,6 @@ CREATE TABLE public.admins (
 );
 
 
-ALTER TABLE public.admins OWNER TO postgres;
-
 --
 -- TOC entry 219 (class 1259 OID 24623)
 -- Name: admins_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -54,8 +50,6 @@ CREATE SEQUENCE public.admins_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER SEQUENCE public.admins_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 4974 (class 0 OID 0)
@@ -85,8 +79,6 @@ CREATE TABLE public.analytics (
 );
 
 
-ALTER TABLE public.analytics OWNER TO postgres;
-
 --
 -- TOC entry 225 (class 1259 OID 24701)
 -- Name: analytics_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -100,8 +92,6 @@ CREATE SEQUENCE public.analytics_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER SEQUENCE public.analytics_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 4975 (class 0 OID 0)
@@ -134,8 +124,6 @@ CREATE TABLE public.inquiries (
 );
 
 
-ALTER TABLE public.inquiries OWNER TO postgres;
-
 --
 -- TOC entry 223 (class 1259 OID 24674)
 -- Name: inquiries_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -149,8 +137,6 @@ CREATE SEQUENCE public.inquiries_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER SEQUENCE public.inquiries_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 4976 (class 0 OID 0)
@@ -195,8 +181,6 @@ CREATE TABLE public.properties (
 );
 
 
-ALTER TABLE public.properties OWNER TO postgres;
-
 --
 -- TOC entry 221 (class 1259 OID 24639)
 -- Name: properties_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
@@ -210,8 +194,6 @@ CREATE SEQUENCE public.properties_id_seq
     NO MAXVALUE
     CACHE 1;
 
-
-ALTER SEQUENCE public.properties_id_seq OWNER TO postgres;
 
 --
 -- TOC entry 4977 (class 0 OID 0)
@@ -355,5 +337,4 @@ ALTER TABLE ONLY public.inquiries
 -- PostgreSQL database dump complete
 --
 
-\unrestrict ycp75djfDaZP836AvuwKd5RlAwEhgpidKiez2IvQ7MUyCTTdwngWyHYgDdG6Ykj
 

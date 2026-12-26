@@ -2,11 +2,18 @@ const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
 const pool = require('../config/db');
+const rateLimit = require('../middleware/rateLimit');
 
 const router = express.Router();
 
+const loginLimit = rateLimit({
+  limit: 10,
+  windowMs: 15 * 60000,
+  message: 'Too many login attempts. Please try again in 15 minutes.',
+});
+
 // POST /api/admin/login
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimit, async (req, res) => {
   const { email, password } = req.body || {};
   if (typeof email !== 'string' || typeof password !== 'string' || !email.trim() || !password) {
     return res.status(400).json({ success: false, message: 'Email and password are required' });
@@ -23,6 +30,7 @@ router.post('/login', async (req, res) => {
     return res.status(401).json({ success: false, message: 'Wrong email or password' });
   }
 
+  req.admin = { id: admin.id, email: admin.email };
   const token = jwt.sign({ id: admin.id, email: admin.email }, process.env.JWT_SECRET, {
     expiresIn: '8h',
   });

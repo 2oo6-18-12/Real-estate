@@ -9,7 +9,8 @@ const MAX_INT = 2147483647;
 const PUBLIC_COLUMNS = `
   id, title, description, listing_type, rent_period, property_category,
   price::float8 AS price, bedrooms, bathrooms, area_sqm::float8 AS area_sqm,
-  location, images, features, status`;
+  location, images, features, status,
+  latitude::float8 AS latitude, longitude::float8 AS longitude`;
 
 
 router.get('/', async (req, res) => {

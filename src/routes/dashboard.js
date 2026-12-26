@@ -16,7 +16,8 @@ const INQUIRY_STATUSES = ['new', 'contacted', 'closed'];
 const ADMIN_COLUMNS = `
   id, title, description, listing_type, rent_period, property_category,
   price::float8 AS price, profit_amount::float8 AS profit_amount,
-  bedrooms, bathrooms, area_sqm::float8 AS area_sqm, location, images, features, status`;
+  bedrooms, bathrooms, area_sqm::float8 AS area_sqm, location, images, features, status,
+  latitude::float8 AS latitude, longitude::float8 AS longitude`;
 
 const fail = (res, code, message) => res.status(code).json({ success: false, message });
 
@@ -71,7 +72,10 @@ function readProperty(body = {}) {
       .map((f) => String(f).trim())
       .filter(Boolean),
     status: text('status') || 'available',
+    latitude: number('latitude', null),
+    longitude: number('longitude', null),
   };
+  p.coordinates_verified = p.latitude !== null && p.longitude !== null;
 
   const money = (n) => Number.isFinite(n) && n >= 0 && n < 1e10;
   const count = (n) => Number.isInteger(n) && n >= 0 && n <= 1000;
@@ -87,6 +91,11 @@ function readProperty(body = {}) {
   if (!count(p.bedrooms) || !count(p.bathrooms)) return { error: 'Bedrooms and bathrooms must be whole numbers' };
   if (!(p.area_sqm >= 0.01 && p.area_sqm < 1e8)) return { error: 'Area must be greater than 0' };
 
+  if ((p.latitude === null) !== (p.longitude === null)) return { error: 'Choose the position on the map again' };
+  if (p.coordinates_verified && !(Math.abs(p.latitude) <= 90 && Math.abs(p.longitude) <= 180)) {
+    return { error: 'Invalid position on the map' };
+  }
+
   if (p.listing_type === 'sale') {
     p.rent_period = null;
     if (p.status === 'rented') return { error: 'A property for sale cannot be "rented"' };
@@ -100,6 +109,7 @@ function readProperty(body = {}) {
 const COLUMNS = [
   'title', 'description', 'listing_type', 'rent_period', 'property_category', 'price',
   'profit_amount', 'bedrooms', 'bathrooms', 'area_sqm', 'location', 'features', 'status',
+  'latitude', 'longitude', 'coordinates_verified',
 ];
 
 const isClosed = (p) => p.status === 'sold' || p.status === 'rented';

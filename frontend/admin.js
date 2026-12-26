@@ -276,6 +276,7 @@ function openModal(prop = null) {
     setListingType("sale");
   }
   $("houseModal").hidden = false;
+  showPicker(prop);
 }
 
 function addFiles(fileList) {
@@ -312,6 +313,8 @@ $("houseForm").addEventListener("submit", async (e) => {
     area_sqm: Number($("pArea").value),
     description: $("pDesc").value.trim(),
     features,
+    latitude: $("pLatitude").value === "" ? null : Number($("pLatitude").value),
+    longitude: $("pLongitude").value === "" ? null : Number($("pLongitude").value),
   };
 
   if (state.offline) {

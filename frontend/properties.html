@@ -57,13 +57,9 @@
         <div class="container">
           <div class="page-hero-card">
             <div>
-              <span class="eyebrow"
-                ><span class="dot orange-dot"></span> COMPLETE CATALOG</span
-              >
-              <h1>Browse All Properties</h1>
+              <h1>All Properties</h1>
               <p class="section-subtitle">
-                Explore every residence currently available for purchase or
-                lease.
+                Everything we have for sale and for rent.
               </p>
             </div>
             <span class="results-badge" id="resultsCount">Loading...</span>
@@ -81,7 +77,7 @@
                   class="fa-solid fa-location-dot"
                   style="color: orangered"
                 ></i>
-                SEARCH LOCATION OR TITLE</label
+                CITY OR TITLE</label
               >
               <input
                 type="text"
@@ -101,8 +97,8 @@
                 TYPE</label
               >
               <select id="typeSelect">
-                <option value="all">All Architectural Types</option>
-                <option value="villa">Modern Villa</option>
+                <option value="all">All Types</option>
+                <option value="villa">Villa</option>
                 <option value="house">House</option>
                 <option value="apartment">Apartment</option>
                 <option value="land">Land</option>
@@ -118,10 +114,10 @@
                   class="fa-solid fa-money-bill-wave"
                   style="color: orangered"
                 ></i>
-                BUDGET</label
+                PRICE</label
               >
               <select id="budgetSelect">
-                <option value="all">Any Price Bracket</option>
+                <option value="all">Any Price</option>
                 <option value="rent-under-20000">Rent: Under 20,000 DZD</option>
                 <option value="rent-under-30000">Rent: Under 30,000 DZD</option>
                 <option value="sale-over-3000000">Sale: Over 3,000,000 DZD</option>
@@ -134,7 +130,7 @@
             <div class="search-field">
               <label for="sortSelect"> SORT BY</label>
               <select id="sortSelect">
-                <option value="default">Featured</option>
+                <option value="default">Newest</option>
                 <option value="price-asc">Price: Low to High</option>
                 <option value="price-desc">Price: High to Low</option>
               </select>
@@ -159,7 +155,7 @@
           ></div>
 
           <div class="empty-message" id="emptyMessage" hidden>
-            <p>No properties matched your filter.</p>
+            <p>Nothing matches your search.</p>
             <button class="btn btn-primary" id="resetFilterBtn">
               Reset All Filters
             </button>

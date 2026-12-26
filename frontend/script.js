@@ -531,7 +531,7 @@ if (propertyDetailsRoot) {
           client_phone: visitorPhone,
           inquiry_type: "visit",
           preferred_date: visitorDate || null,
-          message: visitorNotes || "Private viewing request for " + property.title,
+          message: visitorNotes || "Visit request for " + property.title,
         };
 
         const submitBtn = viewingForm.querySelector('button[type="submit"]');
@@ -544,12 +544,12 @@ if (propertyDetailsRoot) {
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok || !result.success) {
-            throw new Error(result.message || "Could not submit viewing request.");
+            throw new Error(result.message || "Could not send your request.");
           }
           viewingFeedback.hidden = false;
           viewingFeedback.className = "form-feedback success";
           viewingFeedback.textContent =
-            "Your viewing request has been scheduled. Our advisory team will contact you soon.";
+            "We received your request. We will call you to confirm the visit.";
           viewingForm.reset();
         } catch (error) {
           viewingFeedback.hidden = false;
@@ -596,12 +596,12 @@ if (contactForm && contactFeedback) {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Could not send inquiry.");
+        throw new Error(result.message || "Could not send your message.");
       }
       contactFeedback.hidden = false;
       contactFeedback.className = "form-feedback success";
       contactFeedback.textContent =
-        "Thank you! Your inquiry has been received by our advisory desk.";
+        "Thank you, we received your message.";
       contactForm.reset();
     } catch (error) {
       contactFeedback.hidden = false;

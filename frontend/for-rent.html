@@ -57,13 +57,9 @@
         <div class="container">
           <div class="page-hero-card">
             <div>
-              <span class="eyebrow"
-                ><span class="dot orange-dot"></span> CURATED LEASES</span
-              >
-              <h1>Houses &amp; Apartments for Rent</h1>
+              <h1>Properties for Rent</h1>
               <p class="section-subtitle">
-                Turnkey penthouses, serviced lofts, and coastal residences with
-                flexible terms.
+                Rent by the day, month or year.
               </p>
             </div>
             <span class="results-badge" id="resultsCount">Loading...</span>
@@ -88,7 +84,7 @@
             <div class="search-field">
               <label for="typeSelect"><i class="fa-solid fa-building-columns"></i> TYPE</label>
               <select id="typeSelect">
-                <option value="all">All Rental Types</option>
+                <option value="all">All Types</option>
                 <option value="apartment">Apartment</option>
                 <option value="house">House</option>
                 <option value="villa">Villa</option>
@@ -99,9 +95,9 @@
             <div class="search-divider"></div>
 
             <div class="search-field">
-              <label for="budgetSelect"><i class="fa-solid fa-money-bill-wave"></i> MONTHLY RENT</label>
+              <label for="budgetSelect"><i class="fa-solid fa-money-bill-wave"></i> RENT</label>
               <select id="budgetSelect">
-                <option value="all">Any Monthly Rent</option>
+                <option value="all">Any Rent</option>
                   <option value="rent-under-20000">Rent: Under 20,000 DZD</option>
                 <option value="rent-under-30000">Rent: Under 30,000 DZD</option>
               </select>
@@ -112,7 +108,7 @@
             <div class="search-field">
               <label for="sortSelect"> SORT BY</label>
               <select id="sortSelect">
-                <option value="default">Featured</option>
+                <option value="default">Newest</option>
                 <option value="price-asc">Rent: Low to High</option>
                 <option value="price-desc">Rent: High to Low</option>
               </select>
@@ -127,7 +123,7 @@
           ></div>
 
           <div class="empty-message" id="emptyMessage" hidden>
-            <p>No rental properties matched your criteria.</p>
+            <p>Nothing for rent matches your search.</p>
             <button class="btn btn-primary" id="resetFilterBtn">
               Reset Filters
             </button>

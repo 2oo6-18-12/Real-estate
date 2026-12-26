@@ -254,8 +254,8 @@ function openModal(prop = null) {
   $("imgPreview").innerHTML = "";
   state.files = [];
   state.editingId = prop ? prop.id : null;
-  $("modalTitle").textContent = prop ? "Edit House Listing" : "Add New House to Website";
-  $("saveBtn").textContent = prop ? "Save Changes" : "Publish House";
+  $("modalTitle").textContent = prop ? "Edit Property" : "Add a Property";
+  $("saveBtn").textContent = prop ? "Save Changes" : "Publish";
 
   if (prop) {
     $("pTitle").value = prop.title || "";

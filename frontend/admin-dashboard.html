@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
+    <title>Admin Console — HorizonEstate</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="admin.css?v=3" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <img src="Picture/logo.jpeg" alt="logo" class="brand-icon" />
+          <div><strong>HorizonEstate</strong><small>Admin</small></div>
+        </div>
+
+        <nav class="nav">
+          <button type="button" class="nav-btn" data-view="overview">
+            <i class="fa-solid fa-table-cells-large"></i> Overview
+          </button>
+          <button type="button" class="nav-btn active" data-view="houses">
+            <i class="fa-solid fa-building"></i> Properties
+          </button>
+          <button type="button" class="nav-btn" data-view="analytics">
+            <i class="fa-solid fa-chart-line"></i> Visitors
+          </button>
+          <button type="button" class="nav-btn" data-view="profits">
+            <i class="fa-solid fa-sack-dollar"></i> Profits &amp; Sales
+          </button>
+          <button type="button" class="nav-btn" data-view="admins">
+            <i class="fa-solid fa-user-shield"></i> Admin Accounts
+          </button>
+          <button type="button" class="nav-btn" data-view="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i> Activity Log
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a href="index.html" class="nav-btn">
+            <i class="fa-solid fa-globe"></i> View Website
+          </a>
+          <div class="admin-chip">
+            <span class="avatar"><i class="fa-solid fa-user"></i></span>
+            <div>
+              <strong id="adminNameChip">Admin Office</strong
+              ><small>Admin</small>
+            </div>
+          </div>
+          <button type="button" class="nav-btn danger" id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <div class="offline-bar" id="offlineBanner" hidden>
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          The server is not responding. These are sample listings, and changes will not be saved.
+        </div>
+
+        <main class="content">
+          <div class="mobile-bar">
+            <button type="button" class="icon-btn" id="menuBtn">
+              <i class="fa-solid fa-bars"></i>
+            </button>
+            <strong>HorizonEstate Admin</strong>
+          </div>
+
+          <section class="view" id="view-overview">
+            <div class="page-head">
+              <div>
+                <h1>Overview</h1>
+                <p class="sub">
+                  Your numbers and the latest messages from clients.
+                </p>
+              </div>
+              <button type="button" class="btn btn-primary open-add-btn">
+                <i class="fa-solid fa-plus"></i> Add Property
+              </button>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi">
+                <span>TOTAL PROFIT</span><strong id="ovProfit">0 DZD</strong
+                ><small>From sold and rented properties</small>
+              </div>
+              <div class="card kpi">
+                <span>ACTIVE LISTINGS</span><strong id="ovActive">0</strong
+                ><small>Visible on the website</small>
+              </div>
+              <div class="card kpi">
+                <span>CLOSED DEALS</span><strong id="ovClosed">0</strong
+                ><small>Sold &amp; Rented</small>
+              </div>
+              <div class="card kpi">
+                <span>NEW MESSAGES</span><strong id="ovPending">0</strong
+                ><small>Not answered yet</small>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Client Messages</h3>
+                  <p class="sub">
+                    Visit requests and questions from the website
+                  </p>
+                </div>
+                <select id="inqStatusFilter" class="input w-auto">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>CLIENT</th>
+                      <th>TYPE</th>
+                      <th>PROPERTY</th>
+                      <th>PREFERRED DATE</th>
+                      <th>MESSAGE</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inqBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view active" id="view-houses">
+            <div class="page-head">
+              <div>
+                <h1>Properties</h1>
+                <p class="sub">
+                  Add, edit or remove what visitors see on the website.
+                </p>
+              </div>
+              <div class="row">
+                <button type="button" class="btn btn-outline" id="exportCsvBtn">
+                  <i class="fa-solid fa-file-csv"></i> Export CSV
+                </button>
+                <button type="button" class="btn btn-primary open-add-btn">
+                  <i class="fa-solid fa-plus"></i> Add Property
+                </button>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi">
+                <span>ALL PROPERTIES</span><strong id="invTotal">0</strong
+                ><small>Every status</small>
+              </div>
+              <div class="card kpi">
+                <span>ACTIVE LISTINGS</span><strong id="invActive">0</strong
+                ><small>Visible on the website</small>
+              </div>
+              <div class="card kpi">
+                <span>PENDING / SOLD</span><strong id="invClosed">0</strong
+                ><small>Pending, Sold &amp; Rented</small>
+              </div>
+              <div class="card kpi">
+                <span>TOTAL VALUE</span
+                ><strong id="invValue">0 DZD</strong
+                ><small>All prices added together</small>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="filter-bar">
+                <div class="pill-group">
+                  <button type="button" class="pill-tab active" data-type="all">
+                    All
+                  </button>
+                  <button type="button" class="pill-tab" data-type="sale">
+                    For Sale
+                  </button>
+                  <button type="button" class="pill-tab" data-type="rent">
+                    For Rent
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="houseSearch"
+                  class="input"
+                  placeholder="Search property or location..."
+                />
+                <select id="houseStatusFilter" class="input w-auto">
+                  <option value="all">All Statuses</option>
+                  <option value="available">Available</option>
+                  <option value="pending">Pending</option>
+                  <option value="sold">Sold</option>
+                  <option value="rented">Rented</option>
+                </select>
+                <select id="housePriceFilter" class="input w-auto">
+                  <option value="all">Price Range</option>
+                  <option value="under-50000">Under 50,000 DZD</option>
+                  <option value="under-5000000">Under 5,000,000 DZD</option>
+                  <option value="over-5000000">5,000,000+ DZD</option>
+                </select>
+                <span class="showing" id="showingCount"
+                  >SHOWING 0 OF 0 PROPERTIES</span
+                >
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>PHOTO</th>
+                      <th>PROPERTY &amp; LOCATION</th>
+                      <th>TYPE</th>
+                      <th>PRICE</th>
+                      <th>DETAILS</th>
+                      <th>STATUS</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="housesBody"></tbody>
+                </table>
+              </div>
+              <p class="tip-note">
+                <i class="fa-solid fa-circle-info"></i> Changes appear on the website right away.
+              </p>
+            </div>
+          </section>
+
+          <section class="view" id="view-analytics">
+            <div class="page-head">
+              <div>
+                <h1>Visitors</h1>
+                <p class="sub">
+                  Who visits the website, day by day.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi">
+                <span>WEBSITE VISITORS</span><strong id="anVisitors">0</strong
+                ><small>Last 30 days</small>
+              </div>
+              <div class="card kpi">
+                <span>PROPERTY VIEWS</span><strong id="anViews">0</strong
+                ><small>Property pages opened</small>
+              </div>
+              <div class="card kpi">
+                <span>INQUIRIES RECEIVED</span
+                ><strong id="anInquiries">0</strong
+                ><small>Messages from clients</small>
+              </div>
+              <div class="card kpi">
+                <span>MESSAGES PER VISITOR</span><strong id="anRate">0%</strong
+                ><small>Messages divided by visitors</small>
+              </div>
+            </div>
+
+            <div class="card mb-16">
+              <h3>Visitors and Views</h3>
+              <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <h3>Day by Day</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DATE</th>
+                      <th>VISITORS</th>
+                      <th>PROPERTY VIEWS</th>
+                      <th>INQUIRIES</th>
+                      <th>DAILY PROFIT</th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-profits">
+            <div class="page-head">
+              <div>
+                <h1>Profits &amp; Sales</h1>
+                <p class="sub">
+                  What the agency earned from sold and rented properties.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-4">
+              <div class="card kpi">
+                <span>TOTAL COMMISSION</span><strong id="prTotal">0 DZD</strong
+                ><small>From closed deals</small>
+              </div>
+              <div class="card kpi">
+                <span>CLOSED DEALS</span><strong id="prClosed">0</strong
+                ><small>Sold &amp; Rented units</small>
+              </div>
+              <div class="card kpi">
+                <span>AVERAGE COMMISSION</span><strong id="prAvg">0 DZD</strong
+                ><small>Per closed deal</small>
+              </div>
+              <div class="card kpi">
+                <span>POSSIBLE COMMISSION</span><strong id="prPending">0 DZD</strong
+                ><small>If every available property is closed</small>
+              </div>
+            </div>
+
+            <div class="card mb-16">
+              <h3>Commission per Day</h3>
+              <div class="chart-wrap"><canvas id="profitChart"></canvas></div>
+            </div>
+
+            <div class="card">
+              <h3>Closed Deals</h3>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>PROPERTY</th>
+                      <th>TYPE</th>
+                      <th>DEAL PRICE</th>
+                      <th>COMMISSION (PROFIT)</th>
+                      <th>STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="closedDealsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card mt-16">
+              <div class="card-head">
+                <div>
+                  <h3>Agency Expenses</h3>
+                  <p class="sub">
+                    Total expenses: <strong id="expTotal">0 DZD</strong>. Commission
+                    minus expenses: <strong id="expNet">0 DZD</strong>
+                  </p>
+                </div>
+              </div>
+              <form id="expenseForm" class="expense-form">
+                <input type="date" id="expDate" class="input" aria-label="Date" required />
+                <input type="number" id="expAmount" class="input" min="0.01" step="0.01" placeholder="Amount (DZD)" aria-label="Amount" required />
+                <input type="text" id="expNote" class="input" maxlength="200" placeholder="What was it for?" aria-label="Description" required />
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+              </form>
+              <p class="err" id="expError" hidden></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DATE</th>
+                      <th>DESCRIPTION</th>
+                      <th>AMOUNT</th>
+                      <th>ADDED BY</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expensesBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-admins">
+            <div class="page-head">
+              <div>
+                <h1>Admin Accounts</h1>
+                <p class="sub">
+                  People who can use this dashboard.
+                </p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>FULL NAME</th>
+                      <th>EMAIL</th>
+                      <th>CREATED AT</th>
+                      <th>ROLE</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" id="view-activity">
+            <div class="page-head">
+              <div>
+                <h1>Activity Log</h1>
+                <p class="sub">Logins and changes made in the dashboard. Shows the last 100.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>ACTION</th>
+                      <th>ADMIN</th>
+                      <th>RESULT</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activityBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-bg" id="houseModal" hidden>
+      <div class="modal">
+        <div class="modal-head">
+          <div>
+            <h2 id="modalTitle">Add a Property</h2>
+            <p class="sub">
+              It appears on the website when you publish it.
+            </p>
+          </div>
+          <button type="button" class="icon-btn" id="closeModalBtn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <form id="houseForm" class="form-grid">
+          <label class="span-2"
+            >Property Title *
+            <input
+              type="text"
+              id="pTitle"
+              class="input"
+              maxlength="200"
+              placeholder="e.g. Modern Duplex Villa with Sea View"
+              required
+            />
+          </label>
+
+          <div class="field-box">
+            <span>Listing Type *</span>
+            <div class="seg-toggle">
+              <button type="button" class="seg-btn active" data-lt="sale">
+                For Sale
+              </button>
+              <button type="button" class="seg-btn" data-lt="rent">
+                For Rent
+              </button>
+            </div>
+            <input type="hidden" id="pListingType" value="sale" />
+          </div>
+
+          <label
+            >Listing Category *
+            <select id="pCategory" class="input" required>
+              <option value="villa">Villa</option>
+              <option value="house">House</option>
+              <option value="apartment">Apartment</option>
+              <option value="land">Land</option>
+              <option value="commercial">Commercial</option>
+            </select>
+          </label>
+
+          <label id="rentPeriodWrap" hidden
+            >Rent Period *
+            <select id="pRentPeriod" class="input">
+              <option value="">Choose</option>
+              <option value="daily">Daily</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </label>
+
+          <label
+            >Status *
+            <select id="pStatus" class="input" required>
+              <option value="available">Available</option>
+              <option value="pending">Pending</option>
+              <option value="sold">Sold</option>
+              <option value="rented">Rented</option>
+            </select>
+          </label>
+
+          <label class="span-2"
+            >Full Address / Location *
+            <input
+              type="text"
+              id="pLocation"
+              class="input"
+              maxlength="120"
+              placeholder="e.g. Hydra, Algiers"
+              required
+            />
+          </label>
+
+          <label
+            >Listing Price (DZD) *
+            <input
+              type="number"
+              id="pPrice"
+              class="input"
+              min="0"
+              step="0.01"
+              placeholder="4400000"
+              required
+            />
+            <button type="button" class="link-btn" id="estimateBtn">Suggest a price from similar listings</button>
+            <small class="hint" id="estimateResult" aria-live="polite"></small>
+          </label>
+
+          <label
+            >Agency Profit / Commission (DZD)
+            <input
+              type="number"
+              id="pProfit"
+              class="input"
+              min="0"
+              step="0.01"
+              value="0"
+            />
+          </label>
+
+          <div class="grid-3 span-2">
+            <label
+              >Bedrooms<input
+                type="number"
+                id="pBeds"
+                class="input"
+                min="0"
+                value="0"
+            /></label>
+            <label
+              >Bathrooms<input
+                type="number"
+                id="pBaths"
+                class="input"
+                min="0"
+                value="0"
+            /></label>
+            <label
+              >Area (m²) *<input
+                type="number"
+                id="pArea"
+                class="input"
+                min="1"
+                step="0.01"
+                required
+            /></label>
+          </div>
+
+          <label class="span-2"
+            >Features (separate with commas)
+            <input
+              type="text"
+              id="pFeatures"
+              class="input"
+              placeholder="Pool, Garage, Garden, Sea View"
+            />
+          </label>
+
+          <label class="span-2"
+            >Property Description *
+            <textarea
+              id="pDesc"
+              class="input"
+              rows="3"
+              placeholder="Full property description..."
+              required
+            ></textarea>
+          </label>
+
+          <div class="field-box span-2">
+            <span>Position on the Map (optional)</span>
+            <div class="picker-search">
+              <input type="text" id="placeInput" class="input" maxlength="150" placeholder="Search a city, district or street" aria-label="Search a place on the map" />
+              <button type="button" class="btn btn-outline" id="placeBtn">Find</button>
+            </div>
+            <div class="place-results" id="placeResults" aria-live="polite"></div>
+            <div class="picker-map" id="pickerMap"></div>
+            <input type="hidden" id="pLatitude" />
+            <input type="hidden" id="pLongitude" />
+            <div class="row">
+              <small class="hint" id="pickerText">Search a place, or click on the map.</small>
+              <button type="button" class="link-btn" id="clearPosition" hidden>Remove position</button>
+            </div>
+          </div>
+
+          <div class="field-box span-2">
+            <span>Property Photos</span>
+            <div class="dropzone" id="dropZone">
+              <input
+                type="file"
+                id="pImages"
+                accept="image/*"
+                multiple
+                hidden
+              />
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <strong>Drop photos here or click to choose</strong>
+              <small
+                >JPG, PNG or WEBP. The first photo is the cover.</small
+              >
+            </div>
+            <div class="preview-row" id="imgPreview"></div>
+          </div>
+
+          <p class="err span-2" id="modalErr" hidden></p>
+
+          <div class="modal-foot span-2">
+            <button type="button" class="btn btn-outline" id="cancelModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              Publish
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="data.js"></script>
+    <script src="vendor/leaflet.js"></script>
+    <script src="admin.js?v=3"></script>
+    <script src="admin-tools.js?v=2"></script>
+  </body>
+</html>

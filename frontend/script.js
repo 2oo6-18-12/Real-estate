@@ -661,3 +661,44 @@ if (adminLoginForm && loginFeedback) {
     }
   });
 }
+
+const statAvailable = document.getElementById("statAvailable");
+
+if (statAvailable) {
+  fetch(API_BASE + "/properties")
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (result) {
+      if (!Array.isArray(result.data)) return;
+      const list = result.data;
+      const countType = function (type) {
+        return list.filter(function (item) {
+          return item.listing_type === type;
+        }).length;
+      };
+      const places = new Set(
+        list.map(function (item) {
+          return item.location.trim().toLowerCase();
+        })
+      );
+      statAvailable.textContent = list.length;
+      document.getElementById("statSale").textContent = countType("sale");
+      document.getElementById("statRent").textContent = countType("rent");
+      document.getElementById("statLocations").textContent = places.size;
+    })
+    .catch(function () {});
+}
+
+async function countVisit() {
+  const today = new Date().toLocaleDateString("en-CA");
+  try {
+    if (localStorage.getItem("lastVisit") === today) return;
+    const response = await fetch(API_BASE + "/analytics/visit", { method: "POST" });
+    if (response.ok) localStorage.setItem("lastVisit", today);
+  } catch (error) {
+    return;
+  }
+}
+
+if (!adminLoginForm) countVisit();

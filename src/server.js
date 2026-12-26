@@ -28,6 +28,7 @@ app.use('/api', require('./routes/dashboard'));
 app.use('/api/properties', propertiesRoutes);
 app.use('/api/inquiries',inqueriesRoutes)
 app.use('/api/admin', require('./routes/auth'));
+app.use('/api/analytics', require('./routes/analytics'));
 
 
 app.use(notFound);

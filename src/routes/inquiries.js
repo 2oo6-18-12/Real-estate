@@ -4,6 +4,8 @@ const pool = require('../config/db');
 const router = express.Router();
 
 const INQUIRY_TYPES = ['visit', 'info', 'general'];
+const MAX_INT = 2147483647;
+const MAX_LENGTH = { client_name: 100, client_email: 150, client_phone: 30 };
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
@@ -21,6 +23,16 @@ router.post('/', async (req, res) => {
 
   const errors = [];
 
+  const textFields = { client_name, client_email, client_phone, preferred_date, message };
+  for (const [name, val] of Object.entries(textFields)) {
+    if (val != null && typeof val !== 'string') errors.push(`${name} must be text`);
+    else if (MAX_LENGTH[name] && val?.trim().length > MAX_LENGTH[name])
+      errors.push(`${name} must be at most ${MAX_LENGTH[name]} characters`);
+  }
+  if (errors.length > 0) {
+    return res.status(400).json({ success: false, message: errors[0], errors });
+  }
+
   if (!client_name?.trim()) errors.push('client_name is required');
   if (!client_email?.trim() || !EMAIL_REGEX.test(client_email.trim()))
     errors.push('A valid client_email is required');
@@ -34,7 +46,7 @@ router.post('/', async (req, res) => {
     if (property_id != null) errors.push('general inquiries must not include property_id');
   } else if (inquiry_type) {
     propertyId = Number(property_id);
-    if (!Number.isInteger(propertyId) || propertyId <= 0)
+    if (!Number.isInteger(propertyId) || propertyId <= 0 || propertyId > MAX_INT)
       errors.push('A valid property_id is required for visit and info inquiries');
   }
 
@@ -43,7 +55,11 @@ router.post('/', async (req, res) => {
     const date = new Date(preferred_date);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    if (isNaN(date)) errors.push('preferred_date must be a valid date (YYYY-MM-DD)');
+    const isReal =
+      /^\d{4}-\d{2}-\d{2}$/.test(preferred_date) &&
+      !isNaN(date) &&
+      date.toISOString().slice(0, 10) === preferred_date;
+    if (!isReal) errors.push('preferred_date must be a valid date (YYYY-MM-DD)');
     else if (date < today) errors.push('preferred_date cannot be in the past');
   }
 

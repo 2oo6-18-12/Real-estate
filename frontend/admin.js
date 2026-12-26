@@ -220,7 +220,7 @@ function renderCharts() {
     data: {
       labels,
       datasets: [
-        { label: "Visitors", data: state.daily.map((r) => Number(r.total_visitors || 0)), backgroundColor: "#18181b", borderRadius: 6 },
+        { label: "Visitors", data: state.daily.map((r) => Number(r.total_visitors || 0)), backgroundColor: "#ffffff", borderColor: "#f25c19", borderWidth: 2, borderSkipped: false, borderRadius: 6 },
         { label: "Property Views", data: state.daily.map((r) => Number(r.property_views || 0)), backgroundColor: "#f25c19", borderRadius: 6 },
       ],
     },

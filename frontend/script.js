@@ -15,14 +15,13 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-// Shows a house icon when a property has no photo yet
 function coverImageHtml(src, title) {
   if (!src) return `<div class="no-photo"><i class="fa-solid fa-house"></i></div>`;
   return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="property-image" />`;
 }
 
 const heroBanner = document.getElementById("heroBanner");
-const heroPillText = document.getElementById("heroPillText");
+const heroOverlay = document.querySelector(".hero-overlay");
 const heroTitle = document.getElementById("heroTitle");
 const heroSubtitle = document.getElementById("heroSubtitle");
 const heroCta = document.getElementById("heroCta");
@@ -34,7 +33,6 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
   function renderHeroSlide(index) {
     const slide = HERO_SLIDES[index];
     heroBanner.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), url("${slide.image}")`;
-    heroPillText.textContent = slide.pill;
     heroTitle.textContent = slide.title;
     heroSubtitle.textContent = slide.subtitle;
     heroCta.href = slide.ctaHref;
@@ -46,6 +44,18 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
     });
   }
 
+  function changeHeroSlide(index) {
+    heroOverlay.classList.add("is-changing");
+    setTimeout(function () {
+      renderHeroSlide(index);
+      heroOverlay.classList.remove("is-changing");
+    }, 280);
+  }
+
+  HERO_SLIDES.forEach(function (slide) {
+    new Image().src = slide.image;
+  });
+
   HERO_SLIDES.forEach(function (_, index) {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -53,7 +63,7 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
     dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
     dot.addEventListener("click", function () {
       currentSlide = index;
-      renderHeroSlide(currentSlide);
+      changeHeroSlide(currentSlide);
     });
     carouselDots.appendChild(dot);
   });
@@ -62,7 +72,7 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
 
   setInterval(function () {
     currentSlide = (currentSlide + 1) % HERO_SLIDES.length;
-    renderHeroSlide(currentSlide);
+    changeHeroSlide(currentSlide);
   }, 5000);
 }
 

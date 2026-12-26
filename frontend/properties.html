@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
+    <title>HorizonEstate</title>
+    <!-- ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- FONNTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">
+            <img src="Picture/logo.jpeg" alt="logo HorizonEstate" class="logo"/>
+          </span>
+          <span class="brand-name">HorizonEstate</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="properties.html" class="nav-link active">Properties</a>
+          <a href="for-sale.html" class="nav-link">For Sale</a>
+          <a href="for-rent.html" class="nav-link">For Rent</a>
+          <a href="map.html" class="nav-link">Map</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- END NAVBAR -->
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <div class="page-hero-card">
+            <div>
+              <h1>All Properties</h1>
+              <p class="section-subtitle">
+                Everything we have for sale and for rent.
+              </p>
+            </div>
+            <span class="results-badge" id="resultsCount">Loading...</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="listings-section" id="listings">
+        <div class="container">
+          <!-- Reusable FilterBar -->
+          <form class="search-bar catalog-filter-bar" id="searchForm">
+            <div class="search-field">
+              <label for="locationInput"
+                ><i
+                  class="fa-solid fa-location-dot"
+                  style="color: orangered"
+                ></i>
+                CITY OR TITLE</label
+              >
+              <input
+                type="text"
+                id="locationInput"
+                placeholder="e.g. Oran, Blida, Villa..."
+              />
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+              <label for="typeSelect"
+                ><i
+                  class="fa-solid fa-building-columns"
+                  style="color: orangered"
+                ></i>
+                TYPE</label
+              >
+              <select id="typeSelect">
+                <option value="all">All Types</option>
+                <option value="villa">Villa</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="land">Land</option>
+                <option value="commercial">Commercial</option>
+              </select>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+              <label for="budgetSelect"
+                ><i
+                  class="fa-solid fa-money-bill-wave"
+                  style="color: orangered"
+                ></i>
+                PRICE</label
+              >
+              <select id="budgetSelect">
+                <option value="all">Any Price</option>
+                <option value="rent-under-20000">Rent: Under 20,000 DZD</option>
+                <option value="rent-under-30000">Rent: Under 30,000 DZD</option>
+                <option value="sale-over-3000000">Sale: Over 3,000,000 DZD</option>
+                <option value="sale-over-9000000">Sale: Over 9,000,000 DZD</option>
+              </select>
+            </div>
+
+            <div class="search-divider"></div>
+
+            <div class="search-field">
+              <label for="sortSelect"> SORT BY</label>
+              <select id="sortSelect">
+                <option value="default">Newest</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Filter</button>
+          </form>
+
+          <div class="section-header-row">
+            <div class="filter-tabs" role="tablist">
+              <button class="filter-tab active" >
+                All Listings
+              </button>
+              <button class="filter-tab" >For Sale</button>
+              <button class="filter-tab" >For Rent</button>
+            </div>
+          </div>
+
+          <div
+            class="property-grid"
+            id="propertyGrid"
+          ></div>
+
+          <div class="empty-message" id="emptyMessage" hidden>
+            <p>Nothing matches your search.</p>
+            <button class="btn btn-primary" id="resetFilterBtn">
+              Reset All Filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span
+            >&copy; 2026 HorizonEstate. All rights reserved.</span
+          >
+          <div class="footer-legal">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="assistant.js"></script>
+  </body>
+</html>

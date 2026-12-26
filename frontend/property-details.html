@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <!-- TODO:
+    - Design the cards.
+    - Retrieve information from the DATABASE.
+    -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Property Details | HorizonEstate</title>
+    <!-- ICONS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+      integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <!-- FONNTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!--NAVBAR-->
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">
+            <img src="Picture/logo.jpeg" alt="logo" class="logo" />
+          </span>
+          <span class="brand-name">HorizonEstate</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="properties.html" class="nav-link active">Properties</a>
+          <a href="for-sale.html" class="nav-link">For Sale</a>
+          <a href="for-rent.html" class="nav-link">For Rent</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- END NAVBAR -->
+    <main>
+      <section class="details-section" id="propertyDetailsRoot">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="index.html">Home</a> /
+            <a href="properties.html">Properties</a> /
+            <span>Residence Details</span>
+          </div>
+
+          <div class="details-layout">
+            <!-- GALLERY  -->
+            <div>
+              <div class="details-gallery">
+                <!-- HERE IMAGE  -->
+                <img
+                  id="detailMainImg"
+                  class="details-main-img"
+                  src=""
+                  alt="Property view"
+                />
+                <div class="details-thumbs" id="detailThumbs"></div>
+              </div>
+
+              <div class="details-card">
+                <div class="details-top-meta">
+                  <span
+                    class="badge details-badge"
+                    id="detailStatusBadge"
+                  ></span>
+                  <span class="category-tag" id="detailTag"></span>
+                </div>
+
+                <h1 class="details-title" id="detailTitle"></h1>
+                <p class="location" id="detailLocation"></p>
+                <div class="details-price" id="detailPrice"></div>
+
+                <div class="details-specs-grid">
+                  <div class="spec-box">
+                    <strong id="detailBeds">-</strong>
+                    <span>Bedrooms</span>
+                  </div>
+                  <div class="spec-box">
+                    <strong id="detailBaths">-</strong>
+                    <span>Bathrooms</span>
+                  </div>
+                  <div class="spec-box">
+                    <strong id="detailArea">-</strong>
+                    <span>Living Area</span>
+                  </div>
+                  <div class="spec-box">
+                    <strong id="detailStatus">-</strong>
+                    <span>Status</span>
+                  </div>
+                </div>
+
+                <h3>Overview</h3>
+                <p class="details-description" id="detailDescription"></p>
+
+                <h3>Key Amenities &amp; Highlights</h3>
+                <ul class="amenities-grid" id="detailAmenities"></ul>
+              </div>
+            </div>
+
+            <!--ADVISORY-->
+            <aside class="details-card advisory-card">
+              <div class="advisory-header">
+                <div class="advisory-badge-icon">
+                  <i class="fa-solid fa-building-columns"></i>
+                </div>
+                <div class="advisory-meta">
+                  <h3 id="advisoryDeskName">HorizonEstate Advisory</h3>
+                  <p>Verified Licensed Brokerage</p>
+                </div>
+              </div>
+
+              <div class="advisory-contact-lines">
+                <span id="advisoryPhoneText"></span>
+                <span id="advisoryEmailText"></span>
+              </div>
+
+              <form id="viewingForm">
+                <div class="form-group">
+                  <label for="visitorName">Full Name</label>
+                  <input
+                    type="text"
+                    id="visitorName"
+                    class="form-control"
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="visitorPhone">Phone</label>
+                  <input
+                    type="tel"
+                    id="visitorPhone"
+                    class="form-control"
+                    placeholder="+213 **********"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="visitorEmail">Email Address</label>
+                  <input
+                    type="email"
+                    id="visitorEmail"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="visitorDate">Preferred Viewing Date</label>
+                  <input
+                    type="date"
+                    id="visitorDate"
+                    class="form-control"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="visitorNotes">Message (Optional)</label>
+                  <textarea
+                    id="visitorNotes"
+                    class="form-control"
+                    placeholder="Ask about availability, financing, or lease terms..."
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">
+                  Schedule Private Viewing
+                </button>
+                <div id="viewingFeedback" class="form-feedback" hidden></div>
+              </form>
+            </aside>
+          </div>
+
+          <!-- SIMILAR RESIDENCES AND EXPLORE MOR -->
+          <div style="margin-top: 48px">
+            <div class="section-header-row">
+              <div>
+                <span class="eyebrow"
+                  ><span class="dot orange-dot"></span> EXPLORE MORE</span
+                >
+                <h2>Similar Residences</h2>
+              </div>
+              <a href="properties.html" class="btn btn-outline"
+                >View All Properties <i class="fa-solid fa-arrow-right-long"></i
+              ></a>
+            </div>
+            <div class="property-grid" id="similarPropertiesGrid"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span
+            >&copy; 2026 HorizonEstate Global Real Estate Holdings LLC. All
+            rights reserved.</span
+          >
+          <div class="footer-legal">
+            <a href="index.html">Home</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

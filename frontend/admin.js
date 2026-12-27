@@ -220,7 +220,7 @@ function renderCharts() {
     data: {
       labels,
       datasets: [
-        { label: "Visitors", data: state.daily.map((r) => Number(r.total_visitors || 0)), backgroundColor: "#18181b", borderRadius: 6 },
+        { label: "Visitors", data: state.daily.map((r) => Number(r.total_visitors || 0)), backgroundColor: "#ffffff", borderColor: "#f25c19", borderWidth: 2, borderSkipped: false, borderRadius: 6 },
         { label: "Property Views", data: state.daily.map((r) => Number(r.property_views || 0)), backgroundColor: "#f25c19", borderRadius: 6 },
       ],
     },
@@ -254,8 +254,8 @@ function openModal(prop = null) {
   $("imgPreview").innerHTML = "";
   state.files = [];
   state.editingId = prop ? prop.id : null;
-  $("modalTitle").textContent = prop ? "Edit House Listing" : "Add New House to Website";
-  $("saveBtn").textContent = prop ? "Save Changes" : "Publish House";
+  $("modalTitle").textContent = prop ? "Edit Property" : "Add a Property";
+  $("saveBtn").textContent = prop ? "Save Changes" : "Publish";
 
   if (prop) {
     $("pTitle").value = prop.title || "";
@@ -276,6 +276,7 @@ function openModal(prop = null) {
     setListingType("sale");
   }
   $("houseModal").hidden = false;
+  showPicker(prop);
 }
 
 function addFiles(fileList) {
@@ -312,6 +313,8 @@ $("houseForm").addEventListener("submit", async (e) => {
     area_sqm: Number($("pArea").value),
     description: $("pDesc").value.trim(),
     features,
+    latitude: $("pLatitude").value === "" ? null : Number($("pLatitude").value),
+    longitude: $("pLongitude").value === "" ? null : Number($("pLongitude").value),
   };
 
   if (state.offline) {

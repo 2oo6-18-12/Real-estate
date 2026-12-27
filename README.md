@@ -28,7 +28,7 @@
 | Developer | Responsibilities |
 |---|---|
 | **Oussama** | PostgreSQL schema & database configuration · initial admin seed · API JSON contract · public property catalog & filtering · inquiry / visit request endpoints · CORS & global error handling · production deployment · demo data |
-| **Nasro** | GitHub repository & Express.js server setup · admin authentication (bcrypt + JWT) & `verifyAdmin` middleware · admin property CRUD & image uploads (Multer / Cloudinary) · dashboard analytics, profit stats & visitor tracking · input validation & API stress-testing |
+| **Nasro** | GitHub repository & Express.js server setup · admin authentication (bcrypt + JWT) & `verifyAdmin` middleware · admin property CRUD & image uploads (Multer) · dashboard analytics, profit stats & visitor tracking · input validation & API stress-testing |
 
 ### Frontend
 
@@ -49,10 +49,12 @@
 | **Backend** | Node.js, Express.js |
 | **Database** | PostgreSQL (`pg` driver) |
 | **Authentication** | bcrypt (password hashing), JSON Web Tokens (JWT) |
-| **Image uploads** | Multer, Cloudinary |
+| **Image uploads** | Multer, Sharp (photos are resized and saved as WebP in `uploads/`) |
+| **Map** | Leaflet with OpenStreetMap |
+| **Assistant** | Local search in English, French and Arabic, with optional Gemini |
 | **Deployment** | Static hosting (frontend), production server for Express + PostgreSQL |
 
-**Brand colors:** `#FF6600` (orange) and `#FFFFFF` (white)
+**Brand:** `#F25C19` (orange), `#18181B` (charcoal), `#F4EFEA` (cream) and `#FFFFFF` (white) · font: Schibsted Grotesk
 
 ---
 
@@ -61,18 +63,27 @@
 ### Public website
 - Home page with a 5-second auto-sliding hero carousel
 - All Properties, For Sale and For Rent pages
-- Search filters: listing type, category, price range, bedrooms and location
+- Search filters: listing type, category, price range and location
 - Single property details page with image gallery and features
 - Visit booking and property information requests
 - General "Contact Us" form
+- Property map with listing and type filters
+- Investment calculator: net yield and time to recover the money
+- Property assistant on every page
+- Live catalog numbers on the home page
 - No public login button: the admin area is hidden
 
-### Admin dashboard (`/admin`)
+### Admin dashboard (`frontend/admin-login.html`)
 - Secure login with JWT
 - Manage houses: add (with photo upload), edit and remove listings
 - Inquiry inbox with lead status workflow (`new` → `contacted` → `closed`)
 - Overview of active listings, closed deals and pending inquiries
 - Visitors and profits analytics with charts
+- Position of each property chosen on a map, with place search
+- Suggested price from 3 to 5 similar listings in the same city
+- Agency expenses, and commission minus expenses
+- Activity log of logins and changes
+- Login limited to 10 attempts every 15 minutes
 
 ---
 
@@ -80,25 +91,45 @@
 
 ```
 Horizon-real-estate/
+├── frontend/
+│   ├── index.html, properties.html, for-sale.html, for-rent.html
+│   ├── property-details.html, contact.html, map.html, calculator.html
+│   ├── script.js             # Public pages and admin login
+│   ├── map.js, calculator.js, assistant.js
+│   ├── admin-login.html, admin-dashboard.html
+│   ├── admin.js              # Dashboard
+│   ├── admin-tools.js        # Map picker, price suggestion, expenses, activity log
+│   ├── style.css, admin.css
+│   ├── data.js               # Hero slides, and sample listings when the API is offline
+│   ├── Picture/              # Logo and tab icon
+│   └── vendor/               # Leaflet
 ├── seeds/
-│   ├── seedAdmin.js          # Creates the initial admin account
-│   └── demoData.js           # 8–10 demo listings for the presentation
+│   └── seedAdmin.js          # Creates the first admin account
 ├── src/
 │   ├── config/
-│   │   └── db.js             # PostgreSQL connection pool
+│   │   ├── db.js             # PostgreSQL connection pool
+│   │   └── migrate.js        # Runs sql/migrations when the server starts
 │   ├── middleware/
 │   │   ├── verifyAdmin.js    # JWT protection for admin routes
-│   │   └── upload.js         # Multer / Cloudinary image uploads
+│   │   ├── upload.js         # Checks, resizes and saves photos
+│   │   ├── activity.js       # Writes the activity log
+│   │   ├── rateLimit.js      # Limits logins and assistant messages
+│   │   └── errorHandler.js   # 404 and error responses
 │   ├── routes/
-│   │   ├── properties.js     # Public catalog (GET list + details)
-│   │   ├── properties.admin.js # Admin CRUD (POST / PUT / DELETE)
-│   │   ├── inquiries.js      # Visit requests & contact messages
+│   │   ├── properties.js     # Public catalog
+│   │   ├── inquiries.js      # Visit requests and contact messages
+│   │   ├── analytics.js      # Counts visitors
+│   │   ├── chat.js           # Property assistant
 │   │   ├── auth.js           # Admin login
-│   │   └── analytics.js      # Dashboard stats & visitor tracking
+│   │   ├── dashboard.js      # Admin properties, inquiries and stats
+│   │   └── office.js         # Price suggestion, expenses and activity log
+│   ├── services/
+│   │   └── search.js         # Search used by the assistant
 │   ├── sql/
-│   │   ├── schema.sql        # Database structure (tables, constraints, indexes)
-│   │   └── seed.sql          # Optional SQL seed data
-│   └── server.js             # Express app entry point
+│   │   ├── schema.sql        # Database structure
+│   │   └── migrations/       # Later changes to the database
+│   └── server.js             # Express entry point
+├── uploads/                  # Property photos (created automatically, not in Git)
 ├── .env.example              # Environment variable template (no secrets)
 ├── .gitignore
 ├── package.json
@@ -146,17 +177,19 @@ createdb -U postgres horizon_real_estate
 psql -U postgres -d horizon_real_estate -f src/sql/schema.sql
 ```
 
-> **Note:** `schema.sql` was exported with `pg_dump` and contains `\restrict` / `\unrestrict` lines. Run it with `psql` as shown above. If you use pgAdmin's Query Tool, delete those two lines first.
+> If `psql` is not recognized on Windows, open the Query Tool of pgAdmin on the new database, paste the content of `schema.sql` and run it.
+>
+> The files in `src/sql/migrations/` run automatically each time the server starts. They only add what is missing.
 
 ### 5. Seed the admin account
 
 Set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `.env`, then run:
 
 ```bash
-node seeds/seedAdmin.js
+npm run seed:admin
 ```
 
-The script is safe to run more than once: if the admin already exists, it is skipped.
+The script is safe to run more than once: if the admin already exists, it is skipped. Changing `ADMIN_PASSWORD` later does not change an existing account.
 
 ### 6. Start the server
 
@@ -166,6 +199,12 @@ npm start       # production
 ```
 
 The API runs at `http://localhost:5000`.
+
+### 7. Open the website
+
+In VS Code, right-click `frontend/index.html` and choose **Open with Live Server**. The admin login is `frontend/admin-login.html`.
+
+The address of the page must be listed in `FRONTEND_URL`. If Live Server uses another port, add it there and restart the server.
 
 ---
 
@@ -183,10 +222,10 @@ The API runs at `http://localhost:5000`.
 | `ADMIN_EMAIL` | Initial admin email used by the seed | `admin@horizonestate.com` |
 | `ADMIN_PASSWORD` | Initial admin password used by the seed | — |
 | `JWT_SECRET` | Secret key used to sign admin tokens | long random string |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary account name | — |
-| `CLOUDINARY_API_KEY` | Cloudinary API key | — |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret | — |
-| `FRONTEND_URL` | Allowed origin for CORS | `http://localhost:3000` |
+| `FRONTEND_URL` | Pages allowed to call the API (CORS), separated by commas | `http://127.0.0.1:5500,http://localhost:5500` |
+| `PUBLIC_API_URL` | Public address of the API, used in photo links (**production only**) | `https://api.example.com` |
+| `GEMINI_API_KEY` | Optional. When it is set, assistant messages are sent to Google Gemini | — |
+| `GEMINI_MODEL` | Optional Gemini model | `gemini-2.5-flash` |
 
 > ⚠️ **Never commit `.env`.** It is listed in `.gitignore`. Only `.env.example` (without values) belongs in the repository.
 
@@ -194,14 +233,16 @@ The API runs at `http://localhost:5000`.
 
 ## 🗄 Database
 
-PostgreSQL database with four tables. The full specification is in the *HorizonEstate PostgreSQL Database Specification* document, and the SQL is in `src/sql/schema.sql`.
+PostgreSQL database with six tables. The full specification is in the *HorizonEstate PostgreSQL Database Specification* document, and the SQL is in `src/sql/schema.sql`.
 
 | Table | Purpose |
 |---|---|
 | `admins` | Agency staff accounts (`full_name`, unique `email`, bcrypt `password_hash`) |
-| `properties` | Property catalog: sale or rent, category, price, rooms, area, location, `images[]`, `features[]`, status |
+| `properties` | Property catalog: sale or rent, category, price, rooms, area, location, map position, `images[]`, `features[]`, status |
 | `inquiries` | Visit bookings, property questions and general contact messages |
 | `analytics` | One row per day: visitors, property views, inquiries received and daily profit |
+| `he_finance` | Agency expenses (removed entries are kept and marked) |
+| `he_audit` | Activity log of the dashboard |
 
 ### Relationships
 
@@ -251,6 +292,8 @@ Every endpoint returns the same JSON shape:
 | `400` | Invalid input (e.g. a non-numeric price or a bad ID) |
 | `401` | Missing or invalid admin token |
 | `404` | Resource not found |
+| `422` | Not enough similar listings to suggest a price |
+| `429` | Too many logins or assistant messages |
 | `500` | Server error |
 
 ### Public endpoints
@@ -260,6 +303,9 @@ Every endpoint returns the same JSON shape:
 | `GET` | `/properties` | List available properties (with filters) |
 | `GET` | `/properties/:id` | Get one property's details |
 | `POST` | `/inquiries` | Send a visit request, property question or contact message |
+| `POST` | `/chat` | Ask the property assistant: `{ "message": "apartment for rent in Oran" }` |
+| `POST` | `/analytics/visit` | Count one visitor for today |
+| `GET` | `/uploads/:file` | Property photo |
 
 #### `GET /properties`: query parameters
 
@@ -301,11 +347,18 @@ Require the header `Authorization: Bearer <token>`.
 | Method | Endpoint | Description |
 |---|---|---|
 | `POST` | `/admin/login` | Log in and receive a JWT *(public)* |
+| `GET` | `/properties` | With a token: every property and status, with `profit_amount` |
 | `POST` | `/properties` | Add a property (with image upload) |
-| `PUT` | `/properties/:id` | Update a property |
+| `PUT` | `/properties/:id` | Update a property (new photos replace the old ones) |
 | `DELETE` | `/properties/:id` | Delete a property (its inquiries are deleted too) |
 | `GET` | `/inquiries` | List inquiries, newest first |
+| `PATCH` | `/inquiries/:id` | Change the status: `new`, `contacted` or `closed` |
 | `GET` | `/admin/stats` | Dashboard KPIs: profits, listings, deals, visitors |
+| `GET` | `/admin/estimate` | Suggest a price from similar available listings |
+| `GET` | `/admin/expenses` | List expenses and their total |
+| `POST` | `/admin/expenses` | Add an expense: `date`, `amount`, `note` |
+| `POST` | `/admin/expenses/:id/void` | Remove an expense from the list |
+| `GET` | `/admin/activity` | Last 100 logins and changes |
 
 ---
 
@@ -330,7 +383,7 @@ git push -u origin feature/my-task
 
 **Rules:**
 - Each backend developer owns separate route and middleware files, to avoid merge conflicts.
-- Run `git status` before every commit and make sure `.env` and `node_modules/` are not listed.
+- Run `git status` before every commit and make sure `.env`, `uploads/` and `node_modules/` are not listed.
 - **Sunday 15-minute sync:** every Sunday evening, merge working feature branches into `dev` and confirm the week's milestone with the frontend team.
 
 ---

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
     <title>Admin Console — HorizonEstate</title>
     <link
       rel="stylesheet"
@@ -10,17 +11,18 @@
       crossorigin="anonymous"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="admin.css" />
+    <link rel="stylesheet" href="vendor/leaflet.css" />
+    <link rel="stylesheet" href="admin.css?v=3" />
   </head>
   <body>
     <div class="shell">
       <aside class="sidebar" id="sidebar">
         <div class="brand">
           <img src="Picture/logo.jpeg" alt="logo" class="brand-icon" />
-          <div><strong>HorizonEstate</strong><small>ADMIN CONSOLE</small></div>
+          <div><strong>HorizonEstate</strong><small>Admin</small></div>
         </div>
 
         <nav class="nav">
@@ -28,10 +30,10 @@
             <i class="fa-solid fa-table-cells-large"></i> Overview
           </button>
           <button type="button" class="nav-btn active" data-view="houses">
-            <i class="fa-solid fa-building"></i> Manage Houses
+            <i class="fa-solid fa-building"></i> Properties
           </button>
           <button type="button" class="nav-btn" data-view="analytics">
-            <i class="fa-solid fa-chart-line"></i> Visitors &amp; Analytics
+            <i class="fa-solid fa-chart-line"></i> Visitors
           </button>
           <button type="button" class="nav-btn" data-view="profits">
             <i class="fa-solid fa-sack-dollar"></i> Profits &amp; Sales
@@ -39,17 +41,20 @@
           <button type="button" class="nav-btn" data-view="admins">
             <i class="fa-solid fa-user-shield"></i> Admin Accounts
           </button>
+          <button type="button" class="nav-btn" data-view="activity">
+            <i class="fa-solid fa-clock-rotate-left"></i> Activity Log
+          </button>
         </nav>
 
         <div class="sidebar-foot">
           <a href="index.html" class="nav-btn">
-            <i class="fa-solid fa-globe"></i> Public Site
+            <i class="fa-solid fa-globe"></i> View Website
           </a>
           <div class="admin-chip">
             <span class="avatar"><i class="fa-solid fa-user"></i></span>
             <div>
               <strong id="adminNameChip">Admin Office</strong
-              ><small>Superuser</small>
+              ><small>Admin</small>
             </div>
           </div>
           <button type="button" class="nav-btn danger" id="logoutBtn">
@@ -61,9 +66,7 @@
       <div class="main">
         <div class="offline-bar" id="offlineBanner" hidden>
           <i class="fa-solid fa-triangle-exclamation"></i>
-          Offline Preview Mode — showing your local
-          <code>data.js</code> listings. Start Express on
-          <code>localhost:5000</code> for live PostgreSQL sync.
+          The server is not responding. These are sample listings, and changes will not be saved.
         </div>
 
         <main class="content">
@@ -77,43 +80,41 @@
           <section class="view" id="view-overview">
             <div class="page-head">
               <div>
-                <span class="eyebrow">ADMIN CONSOLE · OVERVIEW</span>
-                <h1>Executive Overview &amp; Leads</h1>
+                <h1>Overview</h1>
                 <p class="sub">
-                  Cross-table KPIs and live client inquiries from PostgreSQL.
+                  Your numbers and the latest messages from clients.
                 </p>
               </div>
               <button type="button" class="btn btn-primary open-add-btn">
-                <i class="fa-solid fa-plus"></i> Add New House
+                <i class="fa-solid fa-plus"></i> Add Property
               </button>
             </div>
 
             <div class="grid-4">
               <div class="card kpi">
                 <span>TOTAL PROFIT</span><strong id="ovProfit">0 DZD</strong
-                ><small>Closed-deal commissions</small>
+                ><small>From sold and rented properties</small>
               </div>
               <div class="card kpi">
                 <span>ACTIVE LISTINGS</span><strong id="ovActive">0</strong
-                ><small>Status: available</small>
+                ><small>Visible on the website</small>
               </div>
               <div class="card kpi">
                 <span>CLOSED DEALS</span><strong id="ovClosed">0</strong
                 ><small>Sold &amp; Rented</small>
               </div>
               <div class="card kpi">
-                <span>PENDING INQUIRIES</span><strong id="ovPending">0</strong
-                ><small>Status: new</small>
+                <span>NEW MESSAGES</span><strong id="ovPending">0</strong
+                ><small>Not answered yet</small>
               </div>
             </div>
 
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h3>Client Inquiries Inbox</h3>
+                  <h3>Client Messages</h3>
                   <p class="sub">
-                    Visit bookings, property questions, and general Contact Us
-                    leads
+                    Visit requests and questions from the website
                   </p>
                 </div>
                 <select id="inqStatusFilter" class="input w-auto">
@@ -144,11 +145,9 @@
           <section class="view active" id="view-houses">
             <div class="page-head">
               <div>
-                <span class="eyebrow">ADMIN CONSOLE · PROPERTY CATALOG</span>
-                <h1>Manage Houses &amp; Listings</h1>
+                <h1>Properties</h1>
                 <p class="sub">
-                  Oversee active real estate inventory, adjust pricing, and
-                  publish new residences.
+                  Add, edit or remove what visitors see on the website.
                 </p>
               </div>
               <div class="row">
@@ -156,28 +155,28 @@
                   <i class="fa-solid fa-file-csv"></i> Export CSV
                 </button>
                 <button type="button" class="btn btn-primary open-add-btn">
-                  <i class="fa-solid fa-plus"></i> Add New House
+                  <i class="fa-solid fa-plus"></i> Add Property
                 </button>
               </div>
             </div>
 
             <div class="grid-4">
               <div class="card kpi">
-                <span>TOTAL INVENTORY</span><strong id="invTotal">0</strong
-                ><small>Properties</small>
+                <span>ALL PROPERTIES</span><strong id="invTotal">0</strong
+                ><small>Every status</small>
               </div>
               <div class="card kpi">
                 <span>ACTIVE LISTINGS</span><strong id="invActive">0</strong
-                ><small>Available on site</small>
+                ><small>Visible on the website</small>
               </div>
               <div class="card kpi">
                 <span>PENDING / SOLD</span><strong id="invClosed">0</strong
                 ><small>Pending, Sold &amp; Rented</small>
               </div>
               <div class="card kpi">
-                <span>TOTAL PORTFOLIO VALUE</span
+                <span>TOTAL VALUE</span
                 ><strong id="invValue">0 DZD</strong
-                ><small>Combined listing value</small>
+                ><small>All prices added together</small>
               </div>
             </div>
 
@@ -225,8 +224,8 @@
                       <th>PHOTO</th>
                       <th>PROPERTY &amp; LOCATION</th>
                       <th>TYPE</th>
-                      <th>LISTING PRICE</th>
-                      <th>SPECIFICATIONS</th>
+                      <th>PRICE</th>
+                      <th>DETAILS</th>
                       <th>STATUS</th>
                       <th>ACTIONS</th>
                     </tr>
@@ -235,9 +234,7 @@
                 </table>
               </div>
               <p class="tip-note">
-                <i class="fa-solid fa-circle-info"></i> Tip: Changes made to
-                property status or pricing sync to the public website
-                immediately.
+                <i class="fa-solid fa-circle-info"></i> Changes appear on the website right away.
               </p>
             </div>
           </section>
@@ -245,11 +242,9 @@
           <section class="view" id="view-analytics">
             <div class="page-head">
               <div>
-                <span class="eyebrow">ADMIN CONSOLE · TRAFFIC</span>
-                <h1>Visitors &amp; Analytics</h1>
+                <h1>Visitors</h1>
                 <p class="sub">
-                  Daily website visitors, property detail views, and inquiry
-                  conversion.
+                  Who visits the website, day by day.
                 </p>
               </div>
             </div>
@@ -257,30 +252,30 @@
             <div class="grid-4">
               <div class="card kpi">
                 <span>WEBSITE VISITORS</span><strong id="anVisitors">0</strong
-                ><small>analytics.total_visitors</small>
+                ><small>Last 30 days</small>
               </div>
               <div class="card kpi">
                 <span>PROPERTY VIEWS</span><strong id="anViews">0</strong
-                ><small>analytics.property_views</small>
+                ><small>Property pages opened</small>
               </div>
               <div class="card kpi">
                 <span>INQUIRIES RECEIVED</span
                 ><strong id="anInquiries">0</strong
-                ><small>analytics.inquiries_received</small>
+                ><small>Messages from clients</small>
               </div>
               <div class="card kpi">
-                <span>CONVERSION RATE</span><strong id="anRate">0%</strong
-                ><small>Inquiries / Visitors</small>
+                <span>MESSAGES PER VISITOR</span><strong id="anRate">0%</strong
+                ><small>Messages divided by visitors</small>
               </div>
             </div>
 
             <div class="card mb-16">
-              <h3>Website Visitors Traffic Trends</h3>
+              <h3>Visitors and Views</h3>
               <div class="chart-wrap"><canvas id="trafficChart"></canvas></div>
             </div>
 
             <div class="card">
-              <h3>Daily Analytics Log</h3>
+              <h3>Day by Day</h3>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -301,10 +296,9 @@
           <section class="view" id="view-profits">
             <div class="page-head">
               <div>
-                <span class="eyebrow">ADMIN CONSOLE · REVENUE</span>
                 <h1>Profits &amp; Sales</h1>
                 <p class="sub">
-                  Agency commissions earned from sold and rented properties.
+                  What the agency earned from sold and rented properties.
                 </p>
               </div>
             </div>
@@ -312,29 +306,29 @@
             <div class="grid-4">
               <div class="card kpi">
                 <span>TOTAL COMMISSION</span><strong id="prTotal">0 DZD</strong
-                ><small>Sum of daily_profit</small>
+                ><small>From closed deals</small>
               </div>
               <div class="card kpi">
                 <span>CLOSED DEALS</span><strong id="prClosed">0</strong
                 ><small>Sold &amp; Rented units</small>
               </div>
               <div class="card kpi">
-                <span>AVG COMMISSION</span><strong id="prAvg">0 DZD</strong
+                <span>AVERAGE COMMISSION</span><strong id="prAvg">0 DZD</strong
                 ><small>Per closed deal</small>
               </div>
               <div class="card kpi">
-                <span>PIPELINE VALUE</span><strong id="prPending">0 DZD</strong
-                ><small>Potential commission (active)</small>
+                <span>POSSIBLE COMMISSION</span><strong id="prPending">0 DZD</strong
+                ><small>If every available property is closed</small>
               </div>
             </div>
 
             <div class="card mb-16">
-              <h3>Monthly Profits &amp; Commission</h3>
+              <h3>Commission per Day</h3>
               <div class="chart-wrap"><canvas id="profitChart"></canvas></div>
             </div>
 
             <div class="card">
-              <h3>Recent Closed Deals &amp; Commissions</h3>
+              <h3>Closed Deals</h3>
               <div class="table-wrap">
                 <table>
                   <thead>
@@ -350,16 +344,47 @@
                 </table>
               </div>
             </div>
+
+            <div class="card mt-16">
+              <div class="card-head">
+                <div>
+                  <h3>Agency Expenses</h3>
+                  <p class="sub">
+                    Total expenses: <strong id="expTotal">0 DZD</strong>. Commission
+                    minus expenses: <strong id="expNet">0 DZD</strong>
+                  </p>
+                </div>
+              </div>
+              <form id="expenseForm" class="expense-form">
+                <input type="date" id="expDate" class="input" aria-label="Date" required />
+                <input type="number" id="expAmount" class="input" min="0.01" step="0.01" placeholder="Amount (DZD)" aria-label="Amount" required />
+                <input type="text" id="expNote" class="input" maxlength="200" placeholder="What was it for?" aria-label="Description" required />
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+              </form>
+              <p class="err" id="expError" hidden></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>DATE</th>
+                      <th>DESCRIPTION</th>
+                      <th>AMOUNT</th>
+                      <th>ADDED BY</th>
+                      <th>ACTIONS</th>
+                    </tr>
+                  </thead>
+                  <tbody id="expensesBody"></tbody>
+                </table>
+              </div>
+            </div>
           </section>
 
           <section class="view" id="view-admins">
             <div class="page-head">
               <div>
-                <span class="eyebrow">ADMIN CONSOLE · ACCESS</span>
                 <h1>Admin Accounts</h1>
                 <p class="sub">
-                  Authenticated agency staff records from the PostgreSQL
-                  <code>admins</code> table.
+                  People who can use this dashboard.
                 </p>
               </div>
             </div>
@@ -380,6 +405,30 @@
               </div>
             </div>
           </section>
+
+          <section class="view" id="view-activity">
+            <div class="page-head">
+              <div>
+                <h1>Activity Log</h1>
+                <p class="sub">Logins and changes made in the dashboard. Shows the last 100.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>TIME</th>
+                      <th>ACTION</th>
+                      <th>ADMIN</th>
+                      <th>RESULT</th>
+                    </tr>
+                  </thead>
+                  <tbody id="activityBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -388,9 +437,9 @@
       <div class="modal">
         <div class="modal-head">
           <div>
-            <h2 id="modalTitle">Add New House to Website</h2>
+            <h2 id="modalTitle">Add a Property</h2>
             <p class="sub">
-              Publish a new residence to the public showcase catalog
+              It appears on the website when you publish it.
             </p>
           </div>
           <button type="button" class="icon-btn" id="closeModalBtn">
@@ -438,7 +487,7 @@
           <label id="rentPeriodWrap" hidden
             >Rent Period *
             <select id="pRentPeriod" class="input">
-              <option value="">Select billing cycle</option>
+              <option value="">Choose</option>
               <option value="daily">Daily</option>
               <option value="monthly">Monthly</option>
               <option value="yearly">Yearly</option>
@@ -478,6 +527,8 @@
               placeholder="4400000"
               required
             />
+            <button type="button" class="link-btn" id="estimateBtn">Suggest a price from similar listings</button>
+            <small class="hint" id="estimateResult" aria-live="polite"></small>
           </label>
 
           <label
@@ -521,7 +572,7 @@
           </div>
 
           <label class="span-2"
-            >Features / Amenities (comma separated)
+            >Features (separate with commas)
             <input
               type="text"
               id="pFeatures"
@@ -542,6 +593,22 @@
           </label>
 
           <div class="field-box span-2">
+            <span>Position on the Map (optional)</span>
+            <div class="picker-search">
+              <input type="text" id="placeInput" class="input" maxlength="150" placeholder="Search a city, district or street" aria-label="Search a place on the map" />
+              <button type="button" class="btn btn-outline" id="placeBtn">Find</button>
+            </div>
+            <div class="place-results" id="placeResults" aria-live="polite"></div>
+            <div class="picker-map" id="pickerMap"></div>
+            <input type="hidden" id="pLatitude" />
+            <input type="hidden" id="pLongitude" />
+            <div class="row">
+              <small class="hint" id="pickerText">Search a place, or click on the map.</small>
+              <button type="button" class="link-btn" id="clearPosition" hidden>Remove position</button>
+            </div>
+          </div>
+
+          <div class="field-box span-2">
             <span>Property Photos</span>
             <div class="dropzone" id="dropZone">
               <input
@@ -552,9 +619,9 @@
                 hidden
               />
               <i class="fa-solid fa-cloud-arrow-up"></i>
-              <strong>Drag &amp; Drop House Photos here</strong>
+              <strong>Drop photos here or click to choose</strong>
               <small
-                >Supports JPG, PNG, WEBP — first photo is the cover image</small
+                >JPG, PNG or WEBP. The first photo is the cover.</small
               >
             </div>
             <div class="preview-row" id="imgPreview"></div>
@@ -567,7 +634,7 @@
               Cancel
             </button>
             <button type="submit" class="btn btn-primary" id="saveBtn">
-              Publish House
+              Publish
             </button>
           </div>
         </form>
@@ -576,6 +643,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <script src="data.js"></script>
-    <script src="admin.js"></script>
+    <script src="vendor/leaflet.js"></script>
+    <script src="admin.js?v=3"></script>
+    <script src="admin-tools.js?v=2"></script>
   </body>
 </html>

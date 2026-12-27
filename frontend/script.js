@@ -15,8 +15,13 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
+function coverImageHtml(src, title) {
+  if (!src) return `<div class="no-photo"><i class="fa-solid fa-house"></i></div>`;
+  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" class="property-image" />`;
+}
+
 const heroBanner = document.getElementById("heroBanner");
-const heroPillText = document.getElementById("heroPillText");
+const heroOverlay = document.querySelector(".hero-overlay");
 const heroTitle = document.getElementById("heroTitle");
 const heroSubtitle = document.getElementById("heroSubtitle");
 const heroCta = document.getElementById("heroCta");
@@ -28,7 +33,6 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
   function renderHeroSlide(index) {
     const slide = HERO_SLIDES[index];
     heroBanner.style.backgroundImage = `linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), url("${slide.image}")`;
-    heroPillText.textContent = slide.pill;
     heroTitle.textContent = slide.title;
     heroSubtitle.textContent = slide.subtitle;
     heroCta.href = slide.ctaHref;
@@ -40,6 +44,18 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
     });
   }
 
+  function changeHeroSlide(index) {
+    heroOverlay.classList.add("is-changing");
+    setTimeout(function () {
+      renderHeroSlide(index);
+      heroOverlay.classList.remove("is-changing");
+    }, 280);
+  }
+
+  HERO_SLIDES.forEach(function (slide) {
+    new Image().src = slide.image;
+  });
+
   HERO_SLIDES.forEach(function (_, index) {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -47,7 +63,7 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
     dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
     dot.addEventListener("click", function () {
       currentSlide = index;
-      renderHeroSlide(currentSlide);
+      changeHeroSlide(currentSlide);
     });
     carouselDots.appendChild(dot);
   });
@@ -56,7 +72,7 @@ if (heroBanner && typeof HERO_SLIDES !== "undefined" && HERO_SLIDES.length > 0) 
 
   setInterval(function () {
     currentSlide = (currentSlide + 1) % HERO_SLIDES.length;
-    renderHeroSlide(currentSlide);
+    changeHeroSlide(currentSlide);
   }, 5000);
 }
 
@@ -114,7 +130,7 @@ if (propertyGrid) {
       card.className = "property-card";
       card.innerHTML = `
         <div class="property-image-wrap">
-          <img src="${escapeHtml(coverImage)}" alt="${escapeHtml(item.title)}" class="property-image" />
+          ${coverImageHtml(coverImage, item.title)}
           <span class="badge ${badgeClass}">${badgeLabel}</span>
           <span class="category-tag">${escapeHtml(item.property_category)}</span>
         </div>
@@ -158,10 +174,7 @@ if (propertyGrid) {
     } else if (selectedBudget === "rent-under-30000") {
       budgetType = "rent";
       maxPrice = 30000;
-    } else if (
-      selectedBudget === "sale-under-3000000" ||
-      selectedBudget === "sale-over-3000000"
-    ) {
+    } else if (selectedBudget === "sale-over-3000000") {
       budgetType = "sale";
       minPrice = 3000000;
     } else if (selectedBudget === "sale-over-9000000") {
@@ -333,7 +346,7 @@ function createSimilarCard(item) {
   card.className = "property-card";
   card.innerHTML = `
     <div class="property-image-wrap">
-      <img src="${escapeHtml(coverImage)}" alt="${escapeHtml(item.title)}" class="property-image" />
+      ${coverImageHtml(coverImage, item.title)}
       <span class="badge ${badgeClass}">${badgeLabel}</span>
       <span class="category-tag">${escapeHtml(item.property_category)}</span>
     </div>
@@ -395,7 +408,7 @@ if (propertyDetailsRoot) {
     const detailBeds = document.getElementById("detailBeds");
     const detailBaths = document.getElementById("detailBaths");
     const detailArea = document.getElementById("detailArea");
-    const detailYear = document.getElementById("detailYear");
+    const detailStatus = document.getElementById("detailStatus");
     const detailDescription = document.getElementById("detailDescription");
     const detailAmenities = document.getElementById("detailAmenities");
     const advisoryPhoneText = document.getElementById("advisoryPhoneText");
@@ -408,6 +421,8 @@ if (propertyDetailsRoot) {
     if (detailMainImg && images.length > 0) {
       detailMainImg.src = images[0];
       detailMainImg.alt = property.title;
+    } else if (detailMainImg) {
+      detailMainImg.outerHTML = `<div class="details-main-img no-photo"><i class="fa-solid fa-house"></i></div>`;
     }
 
     if (detailThumbs) {
@@ -443,8 +458,8 @@ if (propertyDetailsRoot) {
     if (detailBeds) detailBeds.textContent = property.bedrooms;
     if (detailBaths) detailBaths.textContent = property.bathrooms;
     if (detailArea) detailArea.textContent = property.area_sqm + " m²";
-    if (detailYear) {
-      detailYear.textContent = property.status || "available";
+    if (detailStatus) {
+      detailStatus.textContent = property.status || "available";
     }
     if (detailDescription) detailDescription.textContent = property.description;
 
@@ -459,7 +474,7 @@ if (propertyDetailsRoot) {
     }
 
     if (advisoryPhoneText) {
-      advisoryPhoneText.innerHTML = `<i class="fa-solid fa-phone"></i> +213 0665566780`;
+      advisoryPhoneText.innerHTML = `<i class="fa-solid fa-phone"></i> +213 665 56 67 80`;
     }
     if (advisoryEmailText) {
       advisoryEmailText.innerHTML = `<i class="fa-solid fa-envelope"></i> contact@horizonestate.com`;
@@ -516,7 +531,7 @@ if (propertyDetailsRoot) {
           client_phone: visitorPhone,
           inquiry_type: "visit",
           preferred_date: visitorDate || null,
-          message: visitorNotes || "Private viewing request for " + property.title,
+          message: visitorNotes || "Visit request for " + property.title,
         };
 
         const submitBtn = viewingForm.querySelector('button[type="submit"]');
@@ -529,12 +544,12 @@ if (propertyDetailsRoot) {
           });
           const result = await response.json().catch(() => ({}));
           if (!response.ok || !result.success) {
-            throw new Error(result.message || "Could not submit viewing request.");
+            throw new Error(result.message || "Could not send your request.");
           }
           viewingFeedback.hidden = false;
           viewingFeedback.className = "form-feedback success";
           viewingFeedback.textContent =
-            "Your viewing request has been scheduled. Our advisory team will contact you soon.";
+            "We received your request. We will call you to confirm the visit.";
           viewingForm.reset();
         } catch (error) {
           viewingFeedback.hidden = false;
@@ -581,12 +596,12 @@ if (contactForm && contactFeedback) {
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Could not send inquiry.");
+        throw new Error(result.message || "Could not send your message.");
       }
       contactFeedback.hidden = false;
       contactFeedback.className = "form-feedback success";
       contactFeedback.textContent =
-        "Thank you! Your inquiry has been received by our advisory desk.";
+        "Thank you, we received your message.";
       contactForm.reset();
     } catch (error) {
       contactFeedback.hidden = false;
@@ -643,3 +658,44 @@ if (adminLoginForm && loginFeedback) {
     }
   });
 }
+
+const statAvailable = document.getElementById("statAvailable");
+
+if (statAvailable) {
+  fetch(API_BASE + "/properties")
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (result) {
+      if (!Array.isArray(result.data)) return;
+      const list = result.data;
+      const countType = function (type) {
+        return list.filter(function (item) {
+          return item.listing_type === type;
+        }).length;
+      };
+      const places = new Set(
+        list.map(function (item) {
+          return item.location.trim().toLowerCase();
+        })
+      );
+      statAvailable.textContent = list.length;
+      document.getElementById("statSale").textContent = countType("sale");
+      document.getElementById("statRent").textContent = countType("rent");
+      document.getElementById("statLocations").textContent = places.size;
+    })
+    .catch(function () {});
+}
+
+async function countVisit() {
+  const today = new Date().toLocaleDateString("en-CA");
+  try {
+    if (localStorage.getItem("lastVisit") === today) return;
+    const response = await fetch(API_BASE + "/analytics/visit", { method: "POST" });
+    if (response.ok) localStorage.setItem("lastVisit", today);
+  } catch (error) {
+    return;
+  }
+}
+
+if (!adminLoginForm) countVisit();

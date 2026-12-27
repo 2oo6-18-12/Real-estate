@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
     <title>HorizonEstate</title>
     <!-- ICONS -->
     <link
@@ -16,7 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <!-- CSS -->
@@ -42,6 +43,8 @@
           <a href="properties.html" class="nav-link">Properties</a>
           <a href="for-sale.html" class="nav-link">For Sale</a>
           <a href="for-rent.html" class="nav-link">For Rent</a>
+          <a href="map.html" class="nav-link">Map</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
           <a href="contact.html" class="nav-link active">Contact</a>
         </nav>
 
@@ -58,13 +61,9 @@
         <div class="container">
           <div class="page-hero-card">
             <div>
-              <span class="eyebrow"
-                ><span class="dot orange-dot"></span> CLIENT ADVISORY DESK</span
-              >
-              <h1>Contact HorizonEstate</h1>
+              <h1>Contact Us</h1>
               <p class="section-subtitle">
-                Have a question about a listing, private tour, or corporate
-                lease? Reach out anytime.
+                Ask about a property, book a visit, or tell us what you are looking for.
               </p>
             </div>
           </div>
@@ -79,7 +78,7 @@
                 <i class="fa-solid fa-location-dot"></i>
               </div>
               <div>
-                <h3>Headquarters</h3>
+                <h3>Address</h3>
                 <p>Amar Telidji University of Laghouat</p>
               </div>
             </div>
@@ -89,9 +88,9 @@
                 <i class="fa-solid fa-phone"></i>
               </div>
               <div>
-                <h3>Direct Advisory Phone</h3>
+                <h3>Phone</h3>
                 <p>
-                  +213 0665566780<br />Available 7 days a week, 8:00 AM – 9:00
+                  +213 665 56 67 80<br />Available 7 days a week, 8:00 AM – 9:00
                   PM
                 </p>
               </div>
@@ -102,10 +101,9 @@
                 <i class="fa-solid fa-envelope"></i>
               </div>
               <div>
-                <h3>Email Inquiries</h3>
+                <h3>Email</h3>
                 <p>
-                  contact@horizonestate.com<br />Average response time under 4
-                  hours
+                  contact@horizonestate.com
                 </p>
               </div>
             </div>
@@ -125,11 +123,11 @@
                 />
               </div>
               <div class="form-group">
-                <label for="numberPhone">Phone</label>
+                <label for="contactPhone">Phone</label>
                 <input
                   type="tel"
-                  name="numberPhone"
-                  id="numberPhone"
+                  name="contactPhone"
+                  id="contactPhone"
                   class="form-control"
                   placeholder="+213 **********"
                   required
@@ -142,16 +140,17 @@
                   id="contactEmail"
                   class="form-control"
                   placeholder="you@example.com"
+                  required
                 />
               </div>
 
               <div class="form-group">
-                <label for="contactTopic">Inquiry Type</label>
+                <label for="contactTopic">What is it about?</label>
                 <select id="contactTopic" class="form-control">
                   <option value="buying">Buying a Property</option>
-                  <option value="renting">Renting / Executive Lease</option>
-                  <option value="viewing">Schedule a Private Viewing</option>
-                  <option value="general">General Support</option>
+                  <option value="renting">Renting a Property</option>
+                  <option value="viewing">Booking a Visit</option>
+                  <option value="general">Something Else</option>
                 </select>
               </div>
 
@@ -166,7 +165,7 @@
               </div>
 
               <button type="submit" class="btn btn-primary btn-full">
-                Send Inquiry
+                Send Message
               </button>
               <div id="contactFeedback" class="form-feedback" hidden></div>
             </form>
@@ -179,8 +178,7 @@
       <div class="container">
         <div class="footer-bottom">
           <span
-            >&copy; 2026 HorizonEstate Global Real Estate Holdings LLC. All
-            rights reserved.</span
+            >&copy; 2026 HorizonEstate. All rights reserved.</span
           >
           <div class="footer-legal">
             <a href="index.html">Home</a>
@@ -190,5 +188,6 @@
       </div>
     </footer>
     <script src="script.js"></script>
+    <script src="assistant.js"></script>
   </body>
 </html>

@@ -1791,3 +1791,37 @@ textarea.form-control {
     opacity: .4;
 }
 .page-hero-card .results-badge { min-width: 8rem; text-align: center; }
+
+/* Animate the contents only. The header and grid keep their layout positions. */
+@keyframes listing-enter {
+    from { opacity: 0; translate: 0 14px; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    main :is(.hero-banner, .page-hero-card, .benchmark-header),
+    main.valuation > h1 {
+        animation: listing-enter 380ms var(--ease) backwards;
+    }
+
+    main :is(.search-bar, .section-header-row, .contact-info-list, .details-card,
+             .stats-grid, #estimateForm, .empty-message:not([hidden])) {
+        animation: listing-enter 400ms var(--ease) 60ms backwards;
+    }
+
+    /* Each tab, filter or page creates a fresh batch of up to nine cards. */
+    .property-grid > .property-card {
+        animation: listing-enter 460ms var(--ease) backwards;
+    }
+
+    .property-grid > .property-card:nth-child(2) { animation-delay: 65ms; }
+    .property-grid > .property-card:nth-child(3) { animation-delay: 130ms; }
+    .property-grid > .property-card:nth-child(4) { animation-delay: 195ms; }
+    .property-grid > .property-card:nth-child(5) { animation-delay: 250ms; }
+    .property-grid > .property-card:nth-child(6) { animation-delay: 305ms; }
+    .property-grid > .property-card:nth-child(7) { animation-delay: 350ms; }
+    .property-grid > .property-card:nth-child(8) { animation-delay: 395ms; }
+    .property-grid > .property-card:nth-child(n+9) { animation-delay: 440ms; }
+
+    .property-grid > .property-card:focus-within { animation: none; }
+}

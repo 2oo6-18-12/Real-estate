@@ -9,7 +9,7 @@ const MAX_LENGTH = { client_name: 100, client_email: 150, client_phone: 30 };
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 
-router.post('/', async (req, res) => {
+router.post('/',require('../middleware/rateLimit')({limit:20,windowMs:60000,message:'Please wait before sending more inquiries'}), async (req, res) => {
   const {
     property_id,
     client_name,
@@ -72,17 +72,16 @@ router.post('/', async (req, res) => {
   }
 
  
-  if (propertyId) {
-    const { rowCount } = await pool.query('SELECT 1 FROM properties WHERE id = $1', [propertyId]);
-    if (rowCount === 0) {
-      return res.status(404).json({ success: false, message: 'Property not found' });
-    }
-  }
-
-
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    if (propertyId) {
+      const found = await client.query("SELECT 1 FROM properties WHERE id=$1 AND status='available' FOR SHARE",[propertyId]);
+      if (!found.rowCount) {
+        await client.query('ROLLBACK');
+        return res.status(404).json({success:false,message:'Listing unavailable'});
+      }
+    }
 
     const { rows } = await client.query(
       `INSERT INTO inquiries

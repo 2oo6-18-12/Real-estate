@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="Picture/favicon.png" />
+    <title>Property Valuation | HorizonEstate</title>
+    <link rel="stylesheet" href="assets/css/icons.css" />
+
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="i18n.css" />
+    <script defer src="i18n.js"></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-container">
+        <a href="index.html" class="brand">
+          <span class="brand-icon">
+            <img src="Picture/logo.jpeg" alt="logo HorizonEstate" class="logo" />
+          </span>
+          <span class="brand-name">HorizonEstate</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="properties.html" class="nav-link">Properties</a>
+          <a href="for-sale.html" class="nav-link">For Sale</a>
+          <a href="for-rent.html" class="nav-link">For Rent</a>
+          <a href="map.html" class="nav-link">Map</a>
+          <a href="calculator.html" class="nav-link">Calculator</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+          <a href="valuation.html" class="nav-link active">Valuation</a>
+          <a href="admin-login.html" class="nav-link">Agency</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="container valuation">
+      <h1>Property valuation</h1>
+      <p>
+        Estimate a sale price or monthly rent in Algeria. This educational model uses synthetic listings.
+        Its estimates and intervals have no real-market validation.
+      </p>
+      <form id="estimateForm">
+        <label
+          >Estimate for<select name="purpose">
+            <option value="sale">sale</option>
+            <option value="rent">rent</option>
+          </select></label
+        ><label
+          >Location<select name="city">
+            <option value="Hydra">Hydra</option>
+            <option value="Bir El Djir">Bir El Djir</option>
+            <option value="El Khroub">El Khroub</option>
+            <option value="El Eulma">El Eulma</option>
+            <option value="Tichy">Tichy</option>
+            <option value="Boufarik">Boufarik</option>
+          </select></label
+        ><label
+          >Category<select name="category">
+            <option value="apartment">apartment</option>
+            <option value="house">house</option>
+            <option value="villa">villa</option>
+          </select></label
+        ><label
+          >Condition<select name="condition">
+            <option value="good">good</option>
+            <option value="renovated">renovated</option>
+            <option value="renovation needed">renovation needed</option>
+          </select></label
+        ><label
+          >Area (m²)<input name="area" type="number" required min="27" max="600" value="96" /></label
+        ><label
+          >Bedrooms<input name="bedrooms" type="number" required min="0" max="24" value="3" /></label
+        ><label
+          >Bathrooms<input name="bathrooms" type="number" required min="0" max="12" value="1" /></label
+        ><label>Age (years)<input name="age" type="number" required min="0" max="75" value="12" /></label
+        ><label>Floor<input name="floor" type="number" required min="0" max="10" value="1" /></label
+        ><label
+          >Parking (0 or 1)<input
+            name="parking"
+            type="number"
+            required
+            min="0"
+            max="1"
+            value="1" /></label
+        ><label
+          >Amenity count<input
+            name="amenities"
+            type="number"
+            required
+            min="0"
+            max="4"
+            value="2" /></label
+        ><button class="btn btn-primary">Estimate price</button>
+      </form>
+      <output id="results" aria-live="polite"></output>
+      <p id="notice" role="status"></p>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <span>&copy; 2026 HorizonEstate. All rights reserved.</span>
+          <div class="footer-legal">
+            <a href="index.html">Home</a>
+            <a href="properties.html">Properties</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <script src="assistant.js"></script>
+    <script src="valuation.js"></script>
+  </body>
+</html>

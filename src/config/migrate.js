@@ -1,15 +1,24 @@
 const fs = require('fs');
 const path = require('path');
 const pool = require('./db');
-
-const MIGRATIONS_DIR = path.join(__dirname, '..', 'sql', 'migrations');
-
 module.exports = async function migrate() {
-  const files = fs
-    .readdirSync(MIGRATIONS_DIR)
-    .filter((file) => file.endsWith('.sql'))
-    .sort();
-  for (const file of files) {
-    await pool.query(fs.readFileSync(path.join(MIGRATIONS_DIR, file), 'utf8'));
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(727345)');
+    await client.query(fs.readFileSync(path.join(__dirname, '../sql/schema.sql'), 'utf8'));
+    const directory = path.join(__dirname, '../sql/migrations');
+    for (const file of fs
+      .readdirSync(directory)
+      .filter((f) => f.endsWith('.sql'))
+      .sort()) {
+      await client.query(fs.readFileSync(path.join(directory, file), 'utf8'));
+    }
+    await client.query('COMMIT');
+  } catch (error) {
+    await client.query('ROLLBACK');
+    throw error;
+  } finally {
+    client.release();
   }
 };

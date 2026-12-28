@@ -7,7 +7,7 @@ function notFound(req, res) {
 }
 
 
-function errorHandler(err, req, res, next) {
+function errorHandler(err, req, res, _next) {
 
   if (err.type === 'entity.parse.failed') {
     return res.status(400).json({ success: false, message: 'Invalid JSON body' });
@@ -31,11 +31,12 @@ function errorHandler(err, req, res, next) {
     return res.status(status).json({ success: false, message });
   }
 
-  console.error(err);
+  if (err.status >= 400 && err.status < 500) return res.status(err.status).json({success:false,message:err.message});
+  console.error('Request failed',err.code || err.name);
   res.status(err.status || 500).json({
     success: false,
     message:
-      process.env.NODE_ENV === 'production' ? 'Server error' : err.message,
+      'Server error',
   });
 }
 

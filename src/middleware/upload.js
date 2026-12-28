@@ -1,3 +1,4 @@
+const cloud = require('../services/storage');
 // Property photos: checked, resized and saved as WebP.
 // Image rules adapted from Nasro's backend (services/images.js).
 const { randomUUID } = require('crypto');
@@ -6,7 +7,7 @@ const path = require('path');
 const multer = require('multer');
 const sharp = require('sharp');
 
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '..', '..', 'uploads');
 const MAX_IMAGES = 12;
 const MAX_SIZE_MB = 5;
 
@@ -34,7 +35,8 @@ async function saveImages(files = []) {
   for (const file of files) {
     try {
       const image = sharp(file.buffer, { limitInputPixels: 25_000_000 });
-      const { format } = await image.metadata();
+      const { format, pages } = await image.metadata();
+      if (pages > 1) throw new Error('Animated image');
       if (!['jpeg', 'png', 'webp'].includes(format)) throw new Error('format');
       converted.push(
         await image
@@ -50,12 +52,21 @@ async function saveImages(files = []) {
     }
   }
 
-  await fs.mkdir(UPLOAD_DIR, { recursive: true });
+  const remote = Boolean(process.env.SUPABASE_URL);
+  if (!remote) await fs.mkdir(UPLOAD_DIR, { recursive: true });
   const names = [];
-  for (const buffer of converted) {
-    const name = `${randomUUID()}.webp`;
-    await fs.writeFile(path.join(UPLOAD_DIR, name), buffer);
-    names.push(name);
+  try {
+    for (const buffer of converted) {
+      const name = randomUUID() + '.webp';
+      if (remote) names.push(await cloud.upload(name, buffer));
+      else { await fs.writeFile(path.join(UPLOAD_DIR, name), buffer); names.push(name); }
+    }
+  } catch(error) {
+    for (const name of names) {
+      if(remote) await cloud.remove(name);
+      else await fs.rm(path.join(UPLOAD_DIR,name),{force:true});
+    }
+    throw error;
   }
   return names;
 }
@@ -63,6 +74,7 @@ async function saveImages(files = []) {
 // Deletes our own files only; links to other websites are ignored
 async function removeImages(images = []) {
   for (const image of images || []) {
+    if(process.env.SUPABASE_URL)await cloud.remove(image).catch(()=>console.error('Could not remove unused cloud image'));
     const match = /\/api\/uploads\/([a-f0-9-]{36}\.webp)$/.exec(image);
     if (match) await fs.rm(path.join(UPLOAD_DIR, match[1]), { force: true }).catch(() => {});
   }

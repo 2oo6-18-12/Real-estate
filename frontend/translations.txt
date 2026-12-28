@@ -1,0 +1,176 @@
+Home|Accueil|الرئيسية
+Properties|Biens|العقارات
+For Sale|À vendre|للبيع
+For Rent|À louer|للإيجار
+Map|Carte|الخريطة
+Calculator|Calculateur|الحاسبة
+Contact|Contact|اتصل بنا
+Search|Rechercher|بحث
+Find|Trouver|ابحث
+All|Tous|الكل
+All Types|Tous les types|كل الأنواع
+All Statuses|Tous les statuts|كل الحالات
+All Listings|Toutes les annonces|كل العروض
+All Properties|Tous les biens|كل العقارات
+Apartment|Appartement|شقة
+House|Maison|منزل
+Villa|Villa|فيلا
+Land|Terrain|أرض
+Commercial|Local commercial|محل تجاري
+Available|Disponible|متاح
+Pending|En attente|قيد الانتظار
+Sold|Vendu|مباع
+Rented|Loué|مؤجر
+New|Nouveau|جديد
+Contacted|Contacté|تم التواصل
+Closed|Clôturé|مغلق
+Daily|Journalier|يومي
+Monthly|Mensuel|شهري
+Yearly|Annuel|سنوي
+Loading...|Chargement...|جار التحميل...
+Sign In|Connexion|تسجيل الدخول
+Logout|Déconnexion|تسجيل الخروج
+Admin Login|Connexion administrateur|دخول المسؤول
+Admin Office|Bureau de l’agence|مكتب الوكالة
+Admin Accounts|Comptes administrateurs|حسابات المسؤولين
+Email|E-mail|البريد الإلكتروني
+Email Address|Adresse e-mail|البريد الإلكتروني
+Password|Mot de passe|كلمة المرور
+Full Name|Nom complet|الاسم الكامل
+Phone|Téléphone|الهاتف
+Message|Message|الرسالة
+Message (Optional)|Message facultatif|الرسالة اختيارية
+Send Message|Envoyer le message|إرسال الرسالة
+Send Us a Message|Envoyez-nous un message|أرسل لنا رسالة
+Contact Us|Contactez-nous|اتصل بنا
+Book a Visit|Demander une visite|طلب معاينة
+When would you like to visit?|Quand souhaitez-vous visiter ?|متى ترغب في المعاينة؟
+Overview|Vue d’ensemble|نظرة عامة
+Activity Log|Journal d’activité|سجل النشاط
+Agency Expenses|Dépenses de l’agence|مصاريف الوكالة
+Add Expense|Ajouter une dépense|إضافة مصروف
+Add Property|Ajouter un bien|إضافة عقار
+Add a Property|Ajouter un bien|إضافة عقار
+Publish|Publier|نشر
+Cancel|Annuler|إلغاء
+Details|Détails|التفاصيل
+Description|Description|الوصف
+Address|Adresse|العنوان
+Amount|Montant|المبلغ
+Amount (DZD)|Montant (DZD)|المبلغ بالدينار
+Date|Date|التاريخ
+Status|Statut|الحالة
+Features|Caractéristiques|المزايا
+Bedrooms|Chambres|غرف النوم
+Bathrooms|Salles de bains|الحمامات
+Area|Surface|المساحة
+Locations|Localisations|المواقع
+Filter|Filtrer|تصفية
+Reset Filters|Réinitialiser les filtres|إعادة ضبط المرشحات
+Reset All Filters|Réinitialiser tous les filtres|إعادة ضبط كل المرشحات
+Newest|Plus récentes|الأحدث
+Price: High to Low|Prix décroissant|السعر من الأعلى للأقل
+Price: Low to High|Prix croissant|السعر من الأقل للأعلى
+Rent: High to Low|Loyer décroissant|الإيجار من الأعلى للأقل
+Rent: Low to High|Loyer croissant|الإيجار من الأقل للأعلى
+Any Price|Tous les prix|كل الأسعار
+Any Rent|Tous les loyers|كل الإيجارات
+Price Range|Fourchette de prix|نطاق السعر
+View All Properties|Voir tous les biens|عرض كل العقارات
+View Website|Voir le site|عرض الموقع
+Back to the website|Retour au site|العودة للموقع
+Latest Properties|Biens récents|أحدث العقارات
+Similar Properties|Biens similaires|عقارات مشابهة
+Properties for Sale|Biens à vendre|عقارات للبيع
+Properties for Rent|Biens à louer|عقارات للإيجار
+Homes for Sale|Logements à vendre|مساكن للبيع
+Homes for Rent|Logements à louer|مساكن للإيجار
+Property Map|Carte des biens|خريطة العقارات
+Properties on the Map|Biens sur la carte|العقارات على الخريطة
+Available Properties|Biens disponibles|العقارات المتاحة
+Property Photos|Photos du bien|صور العقار
+Property Title *|Titre du bien *|عنوان العقار *
+Property Description *|Description du bien *|وصف العقار *
+Listing Type *|Type d’offre *|نوع العرض *
+Listing Category *|Catégorie *|فئة العقار *
+Listing Price (DZD) *|Prix (DZD) *|السعر بالدينار *
+Full Address / Location *|Adresse complète *|العنوان الكامل *
+Area (m²) *|Surface (m²) *|المساحة بالمتر المربع *
+Status *|Statut *|الحالة *
+Rent Period *|Période de location *|فترة الإيجار *
+Features (separate with commas)|Caractéristiques séparées par des virgules|المزايا مفصولة بفواصل
+Drop photos here or click to choose|Déposez les photos ou cliquez pour choisir|اسحب الصور هنا أو اضغط للاختيار
+Position on the Map (optional)|Position sur la carte facultative|الموقع على الخريطة اختياري
+Remove position|Supprimer la position|إزالة الموقع
+Search a place on the map|Rechercher un lieu sur la carte|ابحث عن مكان على الخريطة
+Menu|Menu|القائمة
+Investment Calculator|Calculateur d’investissement|حاسبة الاستثمار
+Rent Calculator|Calculateur locatif|حاسبة الإيجار
+Your Numbers|Vos chiffres|بياناتك
+Purchase price (DZD)|Prix d’achat (DZD)|سعر الشراء بالدينار
+Monthly rent (DZD)|Loyer mensuel (DZD)|الإيجار الشهري بالدينار
+Yearly expenses (DZD)|Charges annuelles (DZD)|المصاريف السنوية بالدينار
+One-time costs: notary, taxes, repairs (DZD)|Frais uniques de notaire, taxes et travaux (DZD)|تكاليف الاقتناء والضرائب والإصلاحات بالدينار
+Time without a tenant (% of the year)|Vacance locative annuelle (%)|الشغور السنوي بالنسبة المئوية
+Total investment|Investissement total|إجمالي الاستثمار
+Rent received per year|Loyers annuels encaissés|الإيجار المحصل سنويًا
+Left after expenses|Revenu après charges|الدخل بعد المصاريف
+Gross yield|Rendement brut|العائد الإجمالي
+Net yield per year|Rendement net annuel|العائد الصافي السنوي
+Time to recover your money|Délai de récupération|مدة استرداد الاستثمار
+Client Messages|Messages des clients|رسائل العملاء
+Profits & Sales|Bénéfices et ventes|الأرباح والمبيعات
+Visitors and Views|Visiteurs et consultations|الزوار والمشاهدات
+Visitors|Visiteurs|الزوار
+Day by Day|Par jour|يومًا بيوم
+Last 30 days|30 derniers jours|آخر ٣٠ يومًا
+Commission per Day|Commission par jour|العمولة اليومية
+Closed Deals|Transactions clôturées|الصفقات المنجزة
+Export CSV|Exporter CSV|تصدير CSV
+Show|Afficher|عرض
+Choose|Choisir|اختر
+Nothing matches your search.|Aucun résultat pour cette recherche.|لا توجد نتائج مطابقة للبحث.
+Nothing for sale matches your search.|Aucun bien à vendre ne correspond.|لا توجد عقارات للبيع تطابق البحث.
+Nothing for rent matches your search.|Aucun bien à louer ne correspond.|لا توجد عقارات للإيجار تطابق البحث.
+The server is unavailable. Reconnect to load agency data.|Serveur indisponible. Reconnectez-vous pour charger les données.|الخادم غير متاح. أعد الاتصال لتحميل بيانات الوكالة.
+Enter your full name|Saisissez votre nom complet|أدخل اسمك الكامل
+Enter your password|Saisissez votre mot de passe|أدخل كلمة المرور
+Your full name|Votre nom complet|اسمك الكامل
+Write your question here...|Écrivez votre question...|اكتب سؤالك هنا...
+Tell us what kind of home you are looking for...|Décrivez le logement recherché...|صف لنا المسكن الذي تبحث عنه...
+Search property or location...|Rechercher un bien ou un lieu...|ابحث عن عقار أو موقع...
+Find a Place to Rent|Trouvez un logement à louer|اعثر على مسكن للإيجار
+See Rentals|Voir les locations|عرض الإيجارات
+Buying and renting|Achat et location|الشراء والإيجار
+What we have today|Nos biens disponibles|عقاراتنا المتاحة
+Need help finding a property?|Besoin d’aide pour trouver un bien ?|تحتاج مساعدة في البحث عن عقار؟
+For the agency team only.|Réservé à l’équipe de l’agence.|خاص بفريق الوكالة.
+Changes appear on the website right away.|Les changements sont visibles immédiatement.|تظهر التعديلات على الموقع مباشرة.
+Interested?|Intéressé ?|مهتم؟
+Call us|Appelez-nous|اتصل بنا
+Valuation|Estimation|التقييم
+Agency|Agence|الوكالة
+Property valuation|Estimation immobilière|تقييم العقارات
+Estimate price|Estimer le prix|تقدير السعر
+Estimate for|Type de transaction|نوع المعاملة
+Condition|État|الحالة
+Age (years)|Âge (années)|العمر بالسنوات
+Floor|Étage|الطابق
+Parking (0 or 1)|Parking (0 ou 1)|موقف سيارات (0 أو 1)
+Amenity count|Nombre d’équipements|عدد المرافق
+Monthly report|Rapport mensuel|التقرير الشهري
+Month|Mois|الشهر
+Net profit|Bénéfice net|صافي الربح
+Add administrator|Ajouter un administrateur|إضافة مدير
+Move left|Déplacer à gauche|تحريك لليسار
+Remove|Supprimer|إزالة
+Previous|Précédent|السابق
+Next|Suivant|التالي
+Estimate a sale price or monthly rent in Algeria. This educational model uses synthetic listings. Its estimates and intervals have no real-market validation.|Estimez un prix de vente ou un loyer mensuel en Algérie. Ce modèle pédagogique utilise des données synthétiques. Les résultats ne sont pas validés sur le marché réel.|قدّر سعر البيع أو الإيجار الشهري في الجزائر. يعتمد هذا النموذج التعليمي على بيانات اصطناعية ولم تُختبر تقديراته على السوق الفعلية.
+
+Rent up to 80,000 DZD / month|Loyer jusqu’à 80 000 DZD / mois|الإيجار حتى 80,000 دج شهريًا
+Rent up to 150,000 DZD / month|Loyer jusqu’à 150 000 DZD / mois|الإيجار حتى 150,000 دج شهريًا
+Sale from 15,000,000 DZD|Vente dès 15 000 000 DZD|البيع من 15,000,000 دج
+Sale from 30,000,000 DZD|Vente dès 30 000 000 DZD|البيع من 30,000,000 دج
+Use a listing price|Utiliser le prix d’une annonce|استعمال سعر إعلان
+Enter my own price|Saisir mon prix|أدخل سعري

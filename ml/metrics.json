@@ -1,0 +1,34 @@
+{
+  "sale": {
+    "training": 4193,
+    "calibration": 898,
+    "heldOut": 899,
+    "medianBaseline": {
+      "MAE": 9957563,
+      "RMSE": 17304692,
+      "R2": -0.0875
+    },
+    "logLinear": {
+      "MAE": 2814297,
+      "RMSE": 4752217,
+      "R2": 0.918
+    },
+    "intervalCoverage": 0.884
+  },
+  "rent": {
+    "training": 4207,
+    "calibration": 901,
+    "heldOut": 902,
+    "medianBaseline": {
+      "MAE": 34529,
+      "RMSE": 57583,
+      "R2": -0.1306
+    },
+    "logLinear": {
+      "MAE": 8924,
+      "RMSE": 15092,
+      "R2": 0.9223
+    },
+    "intervalCoverage": 0.899
+  }
+}

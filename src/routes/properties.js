@@ -5,13 +5,11 @@ const router = express.Router();
 
 const MAX_INT = 2147483647;
 
-
 const PUBLIC_COLUMNS = `
   id, title, description, listing_type, rent_period, property_category,
   price::float8 AS price, bedrooms, bathrooms, area_sqm::float8 AS area_sqm,
   location, images, features, status,
   latitude::float8 AS latitude, longitude::float8 AS longitude`;
-
 
 router.get('/', async (req, res) => {
   const { type, category, minPrice, maxPrice, beds, location } = req.query;
@@ -19,15 +17,16 @@ router.get('/', async (req, res) => {
   const conditions = ["status = 'available'"];
   const values = [];
 
-  
   const addFilter = (sql, value) => {
     values.push(value);
     conditions.push(sql.replaceAll('?', `$${values.length}`));
   };
 
- 
   for (const [name, val] of Object.entries({ minPrice, maxPrice, beds })) {
-    if (val !== undefined && isNaN(Number(val))) {
+    if (
+      val !== undefined &&
+      (typeof val !== 'string' || !val.trim() || !Number.isFinite(Number(val)) || Number(val) < 0)
+    ) {
       return res.status(400).json({ success: false, message: `${name} must be a number` });
     }
   }
@@ -42,14 +41,39 @@ router.get('/', async (req, res) => {
   if (beds) addFilter('bedrooms >= ?', Number(beds));
   if (location) addFilter('(location ILIKE ? OR title ILIKE ?)', `%${location}%`);
 
+  const { page = '1', limit, sort = 'newest', period } = req.query;
+  const order = {
+    newest: 'id DESC',
+    'price-asc': 'price ASC, id DESC',
+    'price-desc': 'price DESC, id DESC',
+  };
+  if (
+    Object.values(req.query).some((v) => typeof v !== 'string') ||
+    !Object.hasOwn(order, sort) ||
+    !/^[1-9][0-9]{0,5}$/.test(page) ||
+    (limit !== undefined && (!/^[1-9][0-9]{0,2}$/.test(limit) || Number(limit) > 100)) ||
+    (type && !['sale', 'rent'].includes(type)) ||
+    (period && !['daily', 'monthly', 'yearly'].includes(period)) ||
+    (category && !['apartment', 'house', 'villa', 'commercial', 'land'].includes(category)) ||
+    Number(minPrice) > Number(maxPrice)
+  )
+    return res.status(400).json({ success: false, message: 'Invalid filters or pagination' });
+  if (period) addFilter('rent_period = ?', period);
+  const where = conditions.join(' AND ');
+  const pagination = limit
+    ? ' LIMIT ' + Number(limit) + ' OFFSET ' + (Number(page) - 1) * Number(limit)
+    : '';
   const sql = `
     SELECT ${PUBLIC_COLUMNS}
     FROM properties
     WHERE ${conditions.join(' AND ')}
-    ORDER BY id DESC`;
+    ORDER BY ${order[sort]}${pagination}`;
 
   const { rows } = await pool.query(sql, values);
-  res.json({ success: true, count: rows.length, data: rows });
+  const total = limit
+    ? (await pool.query('SELECT COUNT(*)::int AS n FROM properties WHERE ' + where, values)).rows[0].n
+    : rows.length;
+  res.json({ success: true, total, page: Number(page), count: rows.length, data: rows });
 });
 
 router.get('/:id', async (req, res) => {
@@ -59,8 +83,8 @@ router.get('/:id', async (req, res) => {
   }
 
   const { rows } = await pool.query(
-    `SELECT ${PUBLIC_COLUMNS} FROM properties WHERE id = $1`,
-    [id]
+    `SELECT ${PUBLIC_COLUMNS} FROM properties WHERE id = $1 AND status = 'available'`,
+    [id],
   );
 
   if (rows.length === 0) {
@@ -72,7 +96,7 @@ router.get('/:id', async (req, res) => {
       `INSERT INTO analytics (record_date, property_views)
        VALUES (CURRENT_DATE, 1)
        ON CONFLICT (record_date)
-       DO UPDATE SET property_views = COALESCE(analytics.property_views, 0) + 1`
+       DO UPDATE SET property_views = COALESCE(analytics.property_views, 0) + 1`,
     )
     .catch((err) => console.error('Could not count the view:', err.message));
 

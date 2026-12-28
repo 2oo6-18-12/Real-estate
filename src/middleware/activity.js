@@ -1,6 +1,9 @@
 const pool = require('../config/db');
 
 const ACTIONS = [
+  ['POST', /^\/api\/admin\/logout$/, 'Admin logout'],
+  ['POST', /^\/api\/admin\/accounts$/, 'Admin created'],
+  ['DELETE', /^\/api\/admin\/accounts\/(\d+)$/, 'Admin removed'],
   ['POST', /^\/api\/admin\/login$/, 'Admin login'],
   ['POST', /^\/api\/properties$/, 'Property added'],
   ['PUT', /^\/api\/properties\/(\d+)$/, 'Property updated'],

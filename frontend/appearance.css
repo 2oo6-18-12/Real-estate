@@ -1,0 +1,43 @@
+html{scrollbar-gutter:stable;background:var(--bg-cream,var(--bg))}
+html[data-theme=dark]{
+ color-scheme:dark;--bg-cream:#12151a;--bg:#12151a;--white:#20252e;
+ --text-dark:#f7f4ef;--text:#f7f4ef;--text-muted:#bbc4cf;--muted:#bbc4cf;
+ --border-light:#3e4653;--border:#3e4653;--orange-soft:#462b20;
+ --orange:#ff834a;--orange-hover:#ff9c68;--accent-fill:#b6420d;
+ --success-text:#a7f3d0;--success-bg:#123d32;--error-text:#fecaca;--error-bg:#552225;
+ --field:#171c24;--subtle:#bac5d5;--ink:#f1f4f8;
+}
+.nav-container .brand,.nav-links,.nav-actions,.preferences{flex-shrink:0}
+.nav-container .brand-icon img{width:34px;height:34px;object-fit:cover}
+.nav-container .nav-links{gap:2px}
+.nav-container .nav-link{white-space:nowrap;padding-inline:clamp(7px,.68vw,13px)}
+.preferences{display:flex;align-items:center;justify-content:center;gap:8px}
+.preferences .language-picker{margin:0}
+.preferences select{width:105px;color:var(--text-dark,var(--text));background:var(--white);border-color:var(--border-light,var(--border))}
+.theme-toggle{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--border-light,var(--border));border-radius:50%;background:var(--white);color:var(--text-dark,var(--text));cursor:pointer;flex-shrink:0}
+.theme-toggle:hover{color:var(--orange)}
+.theme-toggle svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .sun,[data-theme=dark] .theme-toggle .moon{display:none}
+[data-theme=dark] .theme-toggle .sun{display:block}
+.auth-card .preferences{margin-top:1rem}
+[data-theme=dark] .navbar,[data-theme=dark] .nav-links.open{background:#242932}
+[data-theme=dark] .navbar{border-bottom:1px solid var(--border-light)}
+[data-theme=dark] .nav-link.active{background:#ff834a;color:#17191e}
+[data-theme=dark] .leaflet-popup-content-wrapper,[data-theme=dark] .leaflet-popup-tip{background:var(--white);color:var(--text-dark,var(--text))}
+[data-theme=dark] .hero-overlay{color:white}
+[data-theme=dark] :focus-visible{outline-color:#ffae80}
+[data-theme=dark] .assistant-toggle{background:#ae410e;color:white}
+[data-theme=dark] input::placeholder,[data-theme=dark] textarea::placeholder{color:#a6afbd}
+[data-theme=dark] .valuation select,[data-theme=dark] .valuation input{border-color:var(--border-light)}
+#propertyGrid,#listings{scroll-margin-top:80px}
+@media(max-width:1200px){
+ .nav-container{gap:8px}
+ .nav-container .nav-links{align-items:stretch;max-height:calc(100dvh - 70px)}
+ .nav-container .nav-link{text-align:start;padding:10px 16px}
+ .nav-actions{margin-inline-start:auto}
+}
+@media(max-width:490px){
+ .nav-container .brand-name{display:none}
+ .nav-container .nav-actions,.preferences{gap:6px}
+ .preferences select{width:94px;font-size:13px}
+}

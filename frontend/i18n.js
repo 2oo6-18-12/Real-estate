@@ -48,21 +48,7 @@
     money: value => new Intl.NumberFormat(language === 'ar' ? 'ar-DZ' : language === 'fr' ? 'fr-DZ' : 'en-DZ', {style:'currency',currency:'DZD'}).format(value)
   };
   async function start() {
-    const response = await fetch(new URL('translations.txt', document.currentScript?.src || scriptURL));
-    if (!response.ok) return;
-    const rows = (await response.text()).replace(/^\uFEFF/,'').split(/\r?\n/);
-    for (const row of rows) {
-      const [en,fr,ar] = row.split('|');
-      if (en && fr && ar) dictionary.set(en.toLowerCase(), {en,fr,ar});
-    }
-    const label = document.createElement('label');
-    label.className = 'language-picker';
-    label.setAttribute('translate','no');
-    const select = document.createElement('select');
-    select.setAttribute('aria-label','Language / Langue / اللغة');
-    for (const [code,name] of [['en','English'],['fr','Français'],['ar','العربية']]) {
-      select.add(new Option(name, code));
-    }
+    const select = document.querySelector('.language-picker select');
     select.value = language;
     select.addEventListener('change', () => {
       language = select.value;
@@ -70,8 +56,15 @@
       render();
       document.dispatchEvent(new CustomEvent('languagechange',{detail:language}));
     });
-    label.append(select);
-    (document.querySelector('.nav-container') || document.querySelector('.sidebar-foot') || document.querySelector('header') || document.querySelector('.auth-card') || document.body).append(label);
+    try {
+    const response = await fetch(new URL('translations.txt', document.currentScript?.src || scriptURL));
+    if (!response.ok) throw Error('Translations unavailable');
+    const rows = (await response.text()).replace(/^\uFEFF/,'').split(/\r?\n/);
+    for (const row of rows) {
+      const [en,fr,ar] = row.split('|');
+      if (en && fr && ar) dictionary.set(en.toLowerCase(), {en,fr,ar});
+    }
+    } catch { /* Keep the navigation usable if translations are unavailable. */ }
     render();
     let scheduled = false;
     const observer = new MutationObserver(() => {

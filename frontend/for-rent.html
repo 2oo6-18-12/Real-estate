@@ -7,7 +7,10 @@
     <title>HorizonEstate</title>
     <link rel="stylesheet" href="assets/css/icons.css">
     <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="i18n.css"><script defer src="i18n.js"></script></head>
+  <link rel="stylesheet" href="i18n.css"><script defer src="i18n.js"></script>
+    <link rel="stylesheet" href="appearance.css">
+    <script src="appearance.js"></script>
+  </head>
   <body>
     <!-- NAVBAR -->
     <header class="navbar">
@@ -23,16 +26,21 @@
           <a href="index.html" class="nav-link">Home</a>
           <a href="properties.html" class="nav-link">Properties</a>
           <a href="for-sale.html" class="nav-link ">For Sale</a>
-          <a href="for-rent.html" class="nav-link active">For Rent</a>
+          <a href="for-rent.html" class="nav-link active" aria-current="page">For Rent</a>
           <a href="map.html" class="nav-link">Map</a>
           <a href="calculator.html" class="nav-link">Calculator</a>
           <a href="contact.html" class="nav-link">Contact</a>
         <a href="valuation.html" class="nav-link">Valuation</a>
-          <a href="admin-login.html" class="nav-link">Agency</a>
         </nav>
 
         <div class="nav-actions">
-          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <div class="preferences" translate="no">
+          <button type="button" class="theme-toggle" aria-label="Dark mode" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g></svg>
+          </button>
+          <label class="language-picker"><select aria-label="Language / Langue / اللغة"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></label>
+        </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">
             <i class="fa-solid fa-bars"></i>
           </button>
         </div>

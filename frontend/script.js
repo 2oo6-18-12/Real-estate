@@ -2,9 +2,24 @@ const mobileMenuBtn = document.getElementById('mobileMenuBtn');
 const navLinks = document.getElementById('navLinks');
 
 if (mobileMenuBtn && navLinks) {
-  mobileMenuBtn.addEventListener('click', function () {
-    mobileMenuBtn.setAttribute('aria-expanded', String(navLinks.classList.toggle('open')));
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    mobileMenuBtn.setAttribute('aria-expanded','false');
+  }
+  mobileMenuBtn.addEventListener('click', () => {
+    mobileMenuBtn.setAttribute('aria-expanded',String(navLinks.classList.toggle('open')));
   });
+  document.addEventListener('click', e => {
+    if (!mobileMenuBtn.contains(e.target)) closeMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+      closeMenu();
+      mobileMenuBtn.focus();
+    }
+  });
+  window.addEventListener('pageshow',closeMenu);
+  matchMedia('(max-width:1200px)').addEventListener('change',closeMenu);
 }
 
 function escapeHtml(value) {
@@ -89,9 +104,9 @@ const budgetSelect = document.getElementById('budgetSelect');
 const sortSelect = document.getElementById('sortSelect');
 
 if (propertyGrid) {
-  const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+  const currentPage = window.location.pathname.split('/').filter(Boolean).pop()?.toLowerCase().replace(/\.html$/, '') || 'index';
   const defaultType =
-    currentPage === 'for-sale.html' ? 'sale' : currentPage === 'for-rent.html' ? 'rent' : 'all';
+    currentPage === 'for-sale' ? 'sale' : currentPage === 'for-rent' ? 'rent' : 'all';
   let activeTab = defaultType;
 
   function formatPrice(property) {

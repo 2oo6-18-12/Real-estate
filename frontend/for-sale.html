@@ -7,9 +7,10 @@
     <title>HorizonEstate</title>
     <link rel="stylesheet" href="assets/css/icons.css">
     <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="i18n.css"><script defer src="i18n.js"></script>
+  <link rel="stylesheet" href="i18n.css">
     <link rel="stylesheet" href="appearance.css">
     <script src="appearance.js"></script>
+    <script src="i18n.js"></script>
   </head>
 <body>
 
@@ -109,7 +110,7 @@
           <button type="submit" class="btn btn-primary">Filter</button>
         </form>
 
-        <div class="property-grid" id="propertyGrid" ></div>
+        <div class="property-grid" id="propertyGrid" aria-busy="true"></div>
         <div class="empty-message" id="emptyMessage" hidden>
           <p>Nothing for sale matches your search.</p>
           <button class="btn btn-primary" id="resetFilterBtn">Reset Filters</button>

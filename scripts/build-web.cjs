@@ -16,3 +16,13 @@ for (const page of fs.readdirSync(out).filter(name => name.endsWith('.html'))) {
   if(!/<head>/i.test(html)) throw Error('Missing head in '+page);
   fs.writeFileSync(file,html.replace(/<head>/i,'<head>\n    <script src="/config.js"></script>'));
 }
+
+// Resolve language and font metrics before the first paint on every route.
+const localePath = path.join(out, 'i18n.js');
+const catalog = fs.readFileSync(path.join(out, 'translations.txt'), 'utf8');
+fs.writeFileSync(localePath, fs.readFileSync(localePath, 'utf8')
+  .replace('const bundledCatalog = null;', () => 'const bundledCatalog = ' + JSON.stringify(catalog) + ';'));
+const font = fs.readFileSync(path.join(out, 'assets/jakarta.woff2')).toString('base64');
+const cssPath = path.join(out, 'style.css');
+fs.writeFileSync(cssPath, fs.readFileSync(cssPath, 'utf8')
+  .replace('assets/jakarta.woff2', 'data:font/woff2;base64,' + font));

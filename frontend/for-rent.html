@@ -7,9 +7,10 @@
     <title>HorizonEstate</title>
     <link rel="stylesheet" href="assets/css/icons.css">
     <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="i18n.css"><script defer src="i18n.js"></script>
+  <link rel="stylesheet" href="i18n.css">
     <link rel="stylesheet" href="appearance.css">
     <script src="appearance.js"></script>
+    <script src="i18n.js"></script>
   </head>
   <body>
     <!-- NAVBAR -->
@@ -114,8 +115,7 @@
 
           <div
             class="property-grid"
-            id="propertyGrid"
-          ></div>
+            id="propertyGrid" aria-busy="true"></div>
 
           <div class="empty-message" id="emptyMessage" hidden>
             <p>Nothing for rent matches your search.</p>

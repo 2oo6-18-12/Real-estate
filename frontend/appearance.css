@@ -41,3 +41,14 @@ html[data-theme=dark]{
  .nav-container .nav-actions,.preferences{gap:6px}
  .preferences select{width:94px;font-size:13px}
 }
+
+/* The header must not depend on a downloaded font or a partially parsed menu. */
+.navbar { font-family: Arial, Tahoma, sans-serif; }
+.nav-container .nav-actions { min-width: 153px; }
+@media (min-width: 1201px) {
+  .nav-container { display: grid; grid-template-columns: auto 1fr 153px; }
+  .nav-container .nav-links { justify-content: center; }
+}
+@media (max-width: 1200px) {
+  .nav-container .nav-actions { min-width: 0; }
+}

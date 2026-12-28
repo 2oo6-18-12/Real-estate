@@ -151,7 +151,7 @@ a {
     height: 34px;
     background: rgba(255, 255, 255, 0.18);
     border-radius: 10px;
-    animation: nothing 1s;
+
 
 }
 
@@ -1218,19 +1218,6 @@ a {
 }
 
 /* testing */
-@keyframes nothing {
-    0% {
-        translate: 0 0;
-        rotate: 0;
-    }
-
-    100% {
-        translate: 0 0;
-        rotate: 360deg;
-    }
-
-}
-
 @keyframes rotate-icon-admin {
     0% {
         translate: 0 0;
@@ -1789,3 +1776,18 @@ textarea.form-control {
 :focus-visible{outline:3px solid #8d3212;outline-offset:3px}
 .navbar :focus-visible{outline-color:white}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Keep the footer below the first row while the catalogue loads. */
+#propertyGrid[aria-busy="true"] {
+    min-height: max(420px, 100svh - 360px);
+    align-content: start;
+}
+#propertyGrid[aria-busy="true"]:empty::before {
+    content: "";
+    grid-column: 1 / -1;
+    height: 320px;
+    background: var(--border-light);
+    border-radius: 14px;
+    opacity: .4;
+}
+.page-hero-card .results-badge { min-width: 8rem; text-align: center; }

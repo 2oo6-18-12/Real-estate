@@ -47,7 +47,34 @@
     number: value => new Intl.NumberFormat(language === 'ar' ? 'ar-DZ' : language === 'fr' ? 'fr-DZ' : 'en-DZ').format(value),
     money: value => new Intl.NumberFormat(language === 'ar' ? 'ar-DZ' : language === 'fr' ? 'fr-DZ' : 'en-DZ', {style:'currency',currency:'DZD'}).format(value)
   };
-  async function start() {
+  const bundledCatalog = null;
+  function loadCatalog(text) {
+    const rows = text.replace(/^\uFEFF/,'').split(/\r?\n/);
+    for (const row of rows) {
+      const [en,fr,ar] = row.split('|');
+      if (en && fr && ar) dictionary.set(en.toLowerCase(), {en,fr,ar});
+    }
+  }
+  const scriptURL = document.currentScript.src;
+  let catalog = bundledCatalog;
+  if (!catalog) {
+    try { catalog = sessionStorage.getItem('he-catalog-v2'); } catch {}
+  }
+  if (catalog) loadCatalog(catalog);
+  function firstPaint() {
+    if (!document.body) return;
+    const picker = document.querySelector('.language-picker select');
+    if (picker) picker.value = language;
+    if (language !== 'en') render();
+  }
+  const parsing = new MutationObserver(() => {
+    parsing.disconnect();
+    firstPaint();
+    parsing.observe(document.documentElement,{childList:true,subtree:true});
+  });
+  parsing.observe(document.documentElement,{childList:true,subtree:true});
+  function start() {
+    parsing.disconnect();
     const select = document.querySelector('.language-picker select');
     select.value = language;
     select.addEventListener('change', () => {
@@ -56,15 +83,15 @@
       render();
       document.dispatchEvent(new CustomEvent('languagechange',{detail:language}));
     });
-    try {
-    const response = await fetch(new URL('translations.txt', document.currentScript?.src || scriptURL));
-    if (!response.ok) throw Error('Translations unavailable');
-    const rows = (await response.text()).replace(/^\uFEFF/,'').split(/\r?\n/);
-    for (const row of rows) {
-      const [en,fr,ar] = row.split('|');
-      if (en && fr && ar) dictionary.set(en.toLowerCase(), {en,fr,ar});
+    if (!bundledCatalog) {
+      fetch(new URL('translations.txt', scriptURL)).then(async response => {
+        if (!response.ok) return;
+        const text = await response.text();
+        try { sessionStorage.setItem('he-catalog-v2',text); } catch {}
+        loadCatalog(text);
+        render();
+      }).catch(() => {});
     }
-    } catch { /* Keep the navigation usable if translations are unavailable. */ }
     render();
     let scheduled = false;
     const observer = new MutationObserver(() => {
@@ -74,7 +101,6 @@
     });
     observer.observe(document.body,{childList:true,subtree:true,characterData:true});
   }
-  const scriptURL = document.currentScript.src;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start);
   else start();
 })();

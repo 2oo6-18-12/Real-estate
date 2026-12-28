@@ -140,6 +140,7 @@ if (propertyGrid) {
         if (label === 'Previous') pager.append(document.createTextNode(page + ' / ' + pages));
       }
     }
+    propertyGrid.setAttribute('aria-busy','false');
     propertyGrid.innerHTML = '';
 
     if (resultsCount) {
@@ -244,6 +245,7 @@ if (propertyGrid) {
       filtered = result.data.slice();
     } catch (error) {
       if (requestId !== latestCatalogRequest) return;
+      propertyGrid.setAttribute('aria-busy','false');
       propertyGrid.textContent = 'Listings could not be loaded. Please try again.';
       if (resultsCount) resultsCount.textContent = 'Unavailable';
       if (emptyMessage) emptyMessage.hidden = true;

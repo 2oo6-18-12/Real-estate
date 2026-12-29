@@ -52,3 +52,32 @@ html[data-theme=dark]{
 @media (max-width: 1200px) {
   .nav-container .nav-actions { min-width: 0; }
 }
+
+/* Match text, surfaces and interactive states to the active palette. */
+[data-theme=dark] .property-card {
+  background-color: var(--white);
+  color: var(--text-dark);
+  border-color: var(--border-light);
+}
+[data-theme=dark] .property-card:hover { border-color: var(--orange); }
+[data-theme=dark] .property-specs { border-color: var(--border-light); }
+[data-theme=dark] .btn-primary:hover { background-color: #983409; color: #fff; }
+[data-theme=dark] .btn-outline:hover {
+  background-color: var(--orange-soft);
+  border-color: var(--orange-hover);
+  color: var(--orange-hover);
+}
+[data-theme=dark] .nav-btn.danger { color: #ffacac; }
+[data-theme=dark] :is(.nav-btn.danger:hover,.icon-btn.del:hover,.err,.b-new) {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+[data-theme=dark] :is(.b-available,.b-closed) { background:var(--success-bg); color:var(--success-text); }
+[data-theme=dark] :is(.b-rent,.b-info) { background:#163253; color:#badbff; }
+[data-theme=dark] :is(.b-pending,.b-contacted,.offline-bar) { background:#453317; color:#ffe19c; }
+[data-theme=dark] .assistant-form input { background:var(--field); color:var(--text-dark); }
+[data-theme=dark] .leaflet-container .leaflet-control-attribution {
+  background: #20252e;
+  color: #f7f4ef;
+}
+[data-theme=dark] .leaflet-control-attribution a { color: #badbff; }

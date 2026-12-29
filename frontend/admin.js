@@ -248,8 +248,15 @@ function renderAdmins() {
   });
 }
 
+new MutationObserver(() => {
+  if (trafficChart || profitChart) renderCharts();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
 function renderCharts() {
   if (typeof Chart === 'undefined') return;
+  const palette = getComputedStyle(document.documentElement);
+  Chart.defaults.color = palette.getPropertyValue('--muted').trim();
+  Chart.defaults.borderColor = palette.getPropertyValue('--border').trim();
   const labels = state.daily.map((r) => String(r.record_date || '').slice(5, 10));
   if (trafficChart) trafficChart.destroy();
   if (profitChart) profitChart.destroy();
